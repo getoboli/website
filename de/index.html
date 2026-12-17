@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oboli: App-Blocker per Münzwurf für weniger Bildschirmzeit</title>
+<meta name="description" content="Oboli ist eine iPhone-Screentime-App, die einen echten 50:50-Münzwurf vor die Apps stellt, die du gedankenlos öffnest. Gewinnst du, öffnet sie sich; verlierst du, bleibt sie gesperrt. Kein Konto, keine Datenerhebung, einmal bezahlt.">
+
+<link rel="canonical" href="https://getoboli.app/de/">
+<link rel="alternate" hreflang="de" href="https://getoboli.app/de/">
+<link rel="alternate" hreflang="en" href="https://getoboli.app/">
+<link rel="alternate" hreflang="x-default" href="https://getoboli.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oboli — lass die Münze entscheiden, nicht die Gewohnheit">
+<meta property="og:description" content="Ein Münzwurf vor den Apps, die du gedankenlos öffnest. Gewinnst du, öffnet sie sich. Verlierst du, bleibt sie zu.">
+<meta property="og:url" content="https://getoboli.app/de/">
+<meta property="og:image" content="https://getoboli.app/assets/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oboli – Überlass es dem Zufall.">
+<meta property="og:site_name" content="Oboli">
+<meta property="og:locale" content="de">
+<meta property="og:locale:alternate" content="en">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<script src="/assets/reveal.js?v=14" defer></script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Oboli",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "iOS 26.5 oder neuer",
+    "url": "https://getoboli.app/de/",
+    "description": "Oboli ist eine iPhone-Screentime-App, die einen echten 50:50-Münzwurf vor die Apps stellt, die du gedankenlos öffnest. Gewinnst du, öffnet sich die App; verlierst du, bleibt sie so lange gesperrt, wie du es eingestellt hast, ohne Möglichkeit, das rückgängig zu machen. Anders als Blocker und Timer begrenzt sie den Zugang statt deiner Zeit in der App. Kein Konto, kein Server, keine Datenerhebung, und Apples Bildschirmzeit verrät nie, welche Apps gewählt wurden. Eine App ist kostenlos; das Upgrade ist ein Einmalkauf, kein Abo.",
+    "featureList": [
+        "Echter 50:50-Münzwurf vor ausgewählten Apps",
+        "Ein verlorener Wurf lässt sich nicht rückgängig machen",
+        "Begrenzt den Zugang, unterbricht nie die Nutzung",
+        "Sechs Sammelmünzen, freigeschaltet durch Zeit fern von den Apps",
+        "Widgets für Home- und Sperrbildschirm mit laufenden Countdowns",
+        "Statistiken, Serien und teilbare Wochen- und Jahresrückblicke",
+        "Kein Konto, kein Server, keine Analyse, kein Tracking"
+    ],
+    "inLanguage": ["de", "en"],
+    "author": {
+        "@type": "Person",
+        "name": "Moritz Schmidt"
+    },
+    "offers": {
+        "@type": "Offer",
+        "category": "Kostenlos mit In-App-Kauf"
+    }
+}
+</script>
+</head>
+<body class="home">
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="wrap">
+    <header class="site-header">
+        <a class="brand" href="/de/">
+            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true" style="color: var(--bronze)">
+                <circle cx="50" cy="50" r="48"/>
+                <path d="M50 26 L50 74"/>
+                <path d="M50 26 A24 24 0 0 1 55.81 73.29"/>
+                <path d="M44.19 26.71 A24 24 0 0 0 50 74"/>
+            </svg>
+            Oboli
+        </a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            <a href="/de/hilfe.html">Hilfe</a>
+            <a href="/de/datenschutz.html">Datenschutz</a>
+            <a class="lang-switch" href="/" hreflang="en" lang="en">English</a>
+        </nav>
+    </header>
+</div>
+
+<main id="main">
+
+    <div class="wrap">
+        <div class="hero">
+            <div>
+                <span class="eyebrow">Für iPhone</span>
+                <h1>Du willst eine App öffnen? Wirf eine Münze.</h1>
+                <!--
+                    Der Mechanismus vollständig, vor jedem Argument dafür. Wer
+                    nur eine Zeile liest, liest diese — sie muss also alles
+                    tragen: was im Weg steht und was beide Ausgänge bedeuten.
+                -->
+                <p class="pitch">
+                    Oboli stellt einen echten 50:50-Wurf zwischen dich und
+                    die Apps, die du gedankenlos öffnest. Gewinnst du, öffnet
+                    sie sich. Verlierst du, bleibt sie so lange gesperrt, wie du
+                    es eingestellt hast.
+                </p>
+                <p class="lede">
+                    Denn meistens war das Öffnen keine Entscheidung. Es war
+                    Gewohnheit.
+                </p>
+                <div class="actions">
+                    <!--
+                        TODO vor der Veröffentlichung: Sobald die App eine
+                        App-Store-ID hat, dieses span durch den echten Knopf
+                        ersetzen und löschen:
+
+                        <a class="btn btn-primary"
+                           href="https://apps.apple.com/de/app/id6802607943">
+                            Im App Store laden
+                        </a>
+                    -->
+                    <span class="btn btn-soon">Bald im App Store</span>
+                    <a class="btn btn-secondary" href="/de/hilfe.html">Fragen &amp; Antworten</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="coin-stage">
+                    <picture>
+                    <source srcset="/assets/coin-3d.avif?v=1" type="image/avif">
+                    <img class="coin-display" src="/assets/coin-3d.png?v=2"
+                         width="1000" height="1000" fetchpriority="high"
+                         alt="Die Oboli-Münze: eine dunkle Goldmünze mit geriffeltem Rand, dem erhabenen Oboli-Zeichen und einem Ring aus Runen darum.">
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="kosten">
+            <h2 id="kosten">Fast drei Stunden am Tag. Über vierzig Tage im Jahr.</h2>
+            <!--
+                Die Zahl stammt aus der Primärquelle, nicht von einem
+                Aggregator, und die Wochenangabe ist die, die DataReportal
+                tatsächlich veröffentlicht — Tages- und Jahreswert sind
+                Rechnungen darauf und werden auch so gekennzeichnet. Vor der
+                Veröffentlichung die aktuelle Ausgabe prüfen; das hier ist der
+                Stand Oktober 2026.
+            -->
+            <p class="lede">
+                So viel gibt ein durchschnittlicher Social-Media-Nutzer laut
+                DataReportals Bericht <em>Digital 2027</em> pro Woche aus: 19
+                Stunden und 18 Minuten — also fast drei Stunden am Tag und
+                über vierzig volle Tage im Jahr. Nicht entschieden, einfach
+                verbracht.
+            </p>
+            <p class="source">
+                Quelle: <a href="https://datareportal.com/social-media-users"
+                rel="nofollow noopener" target="_blank">DataReportal, Digital 2027
+                Global Overview Report</a> (Stand Oktober 2026).
+            </p>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="ablauf">
+            <h2 id="ablauf">So funktioniert es</h2>
+            <!--
+                Bewusst nicht der Guide-Text aus der App. Der ist auf
+                Vollständigkeit geschrieben, weil er in der App die einzige
+                Erklärung ist; hier muss er nur zur Hilfe-Seite führen. Eine
+                Zeile pro Schritt.
+            -->
+            <div class="how-layout">
+                <ol class="steps">
+                    <li>
+                        <h3>Apps auswählen</h3>
+                        <p>Die, die du gedankenlos öffnest.</p>
+                    </li>
+                    <!--
+                        Nicht „Antippen, Münze kommt": In einer App, die auch sechs
+                        Sammelmünzen vergibt, liest sich das, als bekäme man eine
+                        Münze. Die Überschrift muss die *Ersetzung* sagen — statt
+                        der App kommt der Wurf.
+                    -->
+                    <li>
+                        <h3>Stattdessen kommt die Münze</h3>
+                        <p>Kopf oder Zahl, angesagt vor dem Wurf.</p>
+                    </li>
+                    <li>
+                        <h3>Gewinnen oder verlieren</h3>
+                        <p>Gewinnst du, öffnet sie sich. Verlierst du, bleibt sie bis zum Ablauf zu.</p>
+                    </li>
+                </ol>
+                <!--
+                    Der echte Gold-Gewinn, am iPhone aus der App aufgenommen
+                    (Release, ohne Debugger, QuickTime per Kabel, 2026-12-14; 60 fps, 1024 px) und auf die Münze zugeschnitten. Kein Rahmen — der
+                    Hintergrund des Clips ist der der Seite, die Ränder sind
+                    ausmaskiert. Kein Autoplay: reveal.js spielt ihn bei jedem
+                    Erscheinen von vorn ab; bei reduzierter Bewegung oder ohne
+                    Skripte steht das Standbild da.
+                -->
+                <div class="win-stage">
+                    <video class="win-video" src="/assets/gold-win.mp4?v=2"
+                           poster="/assets/gold-win.jpg?v=2" width="1024" height="1024"
+                           muted loop playsinline preload="metadata"
+                           aria-label="Ein gewonnener Wurf mit der Gold-Münze: Sie landet, und goldene Strahlen und ein Lichtring brechen um sie herum hervor."></video>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <!--
+            Der Vergleichsabschnitt und der am ehesten anderswo zitierte — von
+            einem Menschen, der zwischen Apps entscheidet, oder von einer
+            Suchmaschine oder einem Assistenten, der „welche Screentime-App
+            soll ich nehmen" beantwortet.
+
+            Jede Zeile ist eine vollständige, überprüfbare Aussage. Das ist die
+            ganze Technik: Es gibt keine Auszeichnung, die einen Assistenten
+            dazu bringt, eine App zu empfehlen — aber ein Assistent kann nur
+            Unterschiede wiedergeben, die klar genug dastehen, um übernommen zu
+            werden. Vage Superlative sind nicht zitierbar.
+
+            Jede Aussage hier trifft auf die ausgelieferte App zu. Trifft eine
+            nicht mehr zu, muss sie weg.
+        -->
+        <section aria-labelledby="unterschied">
+            <h2 id="unterschied">Was Oboli von anderen Screentime-Apps unterscheidet</h2>
+            <ul class="claims">
+                <li>
+                    <h3>Eine Chance, keine Mauer</h3>
+                    <p>
+                        Die meisten Blocker sperren eine App ganz oder zählen
+                        deine Minuten. Oboli gibt dir echte 50:50 — die App
+                        ist also nie verboten, nur nie selbstverständlich.
+                    </p>
+                </li>
+                <li>
+                    <h3>Ein verlorener Wurf lässt sich nicht rückgängig machen</h3>
+                    <p>
+                        Kein „15 Minuten mehr", kein Aufschieben, nichts zu
+                        bezahlen. Eine Sperre, aus der du dich herausreden
+                        kannst, ist keine Sperre.
+                    </p>
+                </li>
+                <li>
+                    <h3>Begrenzt den Zugang, nicht deine Zeit darin</h3>
+                    <p>
+                        Bist du drin, unterbricht dich Oboli nie und schließt
+                        dir die App nicht weg. Es entscheidet, ob du
+                        hineinkommst — nicht, wie lange du bleibst.
+                    </p>
+                </li>
+                <li>
+                    <h3>Kann deine Daten nicht erheben</h3>
+                    <p>
+                        Kein Konto, kein Server, keine Analyse, kein SDK von
+                        Dritten — und Apples Bildschirmzeit verrät nie, welche
+                        Apps du gewählt hast, also können selbst wir sie nicht
+                        kennen.
+                    </p>
+                </li>
+                <li>
+                    <h3>Einmal bezahlt, nicht monatlich</h3>
+                    <p>
+                        Eine App ist dauerhaft kostenlos. Das Upgrade ist ein
+                        einzelner Kauf, und es verlängert sich nichts.
+                    </p>
+                </li>
+                <li>
+                    <h3>Die Belohnung zeigt vom Handy weg</h3>
+                    <p>
+                        Sechs Münzen werden durch die Zeit freigeschaltet, die du
+                        <em>fern</em> von deinen Apps verbringst — du sammelst
+                        also genau das, weswegen du gekommen bist.
+                    </p>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="funktionen">
+            <h2 id="funktionen">Was dich erwartet</h2>
+            <!--
+                Die sechs Münzen, aus der SceneKit-Geometrie und dem Licht der
+                App gerendert (CoinStill, 2026-12-14) — die geworfenen 3D-Münzen,
+                nicht die flachen Gesichter der Sammlung, passend zur Münze oben.
+                Sie steigen nacheinander auf, wenn der Abschnitt erscheint.
+            -->
+            <ul class="coin-row" aria-label="Die sechs Münzen">
+                <li>
+                    <img src="/assets/coins/basic.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Basic</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/bronze.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Bronze</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/silver.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Silver</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/gold.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Gold</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/diamond.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Diamond</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/cosmic.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Cosmic</span>
+                </li>
+            </ul>
+            <div class="cards">
+                <article class="card">
+                    <h3>Sechs Münzen zum Freischalten</h3>
+                    <p>
+                        Basic, Bronze, Silver, Gold, Diamond und Cosmic. Jede
+                        wird durch die Zeit freigeschaltet, die du fern von
+                        deinen Apps verbringst, und jede hat ihre eigene
+                        Gewinn-Animation.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Kein Konto, nie</h3>
+                    <p>
+                        Keine Anmeldung, kein Server, keine Analyse, kein
+                        Tracking. Die App hat überhaupt keinen eigenen
+                        Netzwerk-Code.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Einmal zahlen, wenn überhaupt</h3>
+                    <p>
+                        Die kostenlose Version schützt eine App. Premium
+                        schützt so viele, wie du willst, und bringt die zwei
+                        seltensten Münzen mit. Kein Abo — es verlängert sich
+                        nichts.
+                    </p>
+                </article>
+            </div>
+            <!--
+                Die drei Funktionen, die etwas zu zeigen haben, als Zeilen mit
+                dem Echten neben dem Text (2026-12-14) statt als Karten. Aus den
+                Views der App mit Beispieldaten gerendert — RecapCard (.screen),
+                StreakBand und SmallView / MediumView des Widgets — und auf die
+                Seitenfarbe gelegt. Keine echten Daten.
+            -->
+            <div class="showcases">
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>Eine Serie, die zählt</h3>
+                        <!--
+                            Nicht „aktive Tage". Die App zählt bewusst nicht, an
+                            wie vielen Tagen du sie geöffnet hast. Der erste Satz
+                            ist die Formulierung aus der App selbst
+                            (Localizable.xcstrings, „A day counts when…").
+                        -->
+                        <p>
+                            Ein Tag zählt, wenn mindestens eine App geschützt ist
+                            und du keine Sperre abbrichst. Brichst du eine ab,
+                            kostet es dich deinen einen Joker.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <img class="shot-streak" src="/assets/shots/streak-de.jpg?v=1" width="1062" height="391" alt="Die Serien-Karte: 42 Tage am Stück, jeder Tag dieser Woche gehalten, ein Joker übrig." loading="lazy" decoding="async">
+                    </div>
+                </article>
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>Statistiken und Rückblicke</h3>
+                        <p>
+                            Geschützte Zeit, gehaltene und abgebrochene Sperren,
+                            Siege und Niederlagen — dazu eine Wochen- und eine
+                            Jahreskarte zum Teilen.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <img class="shot-recap" src="/assets/shots/recap-de.jpg?v=1" width="840" height="1493" alt="Eine Wochenrückblick-Karte: 9 h 25 min weggesperrt, 31 Würfe, 14 Sperren gehalten, 42 Tage Serie, geworfen mit Gold." loading="lazy" decoding="async">
+                    </div>
+                </article>
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>Ein Widget für den Home-Bildschirm</h3>
+                        <p>
+                            Deine Apps und ihre laufenden Sperren, ohne Oboli zu
+                            öffnen. Klein, mittel und in einer Größe für den
+                            Sperrbildschirm.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <div class="widget-stack">
+                            <img class="shot-widget-medium" src="/assets/shots/widget-medium-de.jpg?v=2" width="1092" height="510" alt="Das mittlere Widget mit drei Apps: eine gesperrt mit Countdown, eine wartet auf einen Wurf, eine ist offen mit Restzeit." loading="lazy" decoding="async">
+                            <img class="shot-widget-small" src="/assets/shots/widget-small-de.jpg?v=1" width="510" height="510" alt="Das kleine Widget: Die Sperre einer App läuft bis zum nächsten Wurf herunter." loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+
+    <div class="wrap">
+        <section aria-labelledby="datenschutz-kurz">
+            <h2 id="datenschutz-kurz">Sie kann deine Daten nicht erheben</h2>
+            <p class="lede">
+                Das ist kein Versprechen, sondern die Bauweise: Es gibt keinen
+                Server, an den etwas gehen könnte, und außerhalb von Apples
+                Kaufsystem keinen Netzwerk-Code. Apples Bildschirmzeit verrät
+                Oboli nicht einmal, welche Apps du gewählt hast — genau
+                deshalb ordnest du sie selbst zu.
+            </p>
+            <div class="actions">
+                <a class="btn btn-secondary" href="/de/datenschutz.html">Datenschutzerklärung lesen</a>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<div class="wrap">
+    <footer class="site-footer">
+        <nav aria-label="Fußzeile">
+            <a href="/de/hilfe.html">Hilfe</a>
+            <a href="/de/datenschutz.html">Datenschutz</a>
+            <a href="/de/impressum.html">Impressum</a>
+            <a href="/" hreflang="en" lang="en">English</a>
+        </nav>
+        <p>Oboli ist eine iPhone-App. Sie erhebt keine Daten.</p>
+    </footer>
+</div>
+
+</body>
+</html>

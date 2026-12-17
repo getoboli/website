@@ -1,0 +1,8 @@
+# Oboli — everything here is public and meant to be read, by people and by
+# machines alike. There is nothing to hide: no accounts, no user content, no
+# search pages worth keeping out of an index.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://getoboli.app/sitemap.xml

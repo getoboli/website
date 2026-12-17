@@ -1,0 +1,1118 @@
+/*
+    Oboli — one stylesheet for the whole site.
+
+    The palette is CoinFlipPalette from ContentView.swift, converted from
+    SwiftUI's sRGB components. Keep the two in step: someone arriving from the
+    app should not notice a seam.
+
+    No webfont is loaded. `ui-rounded` gives Apple devices the same SF Rounded
+    the app draws in, and everything else falls back to its own system face —
+    a download would cost more than the resemblance is worth.
+*/
+
+:root {
+    /* CoinFlipPalette.background — Color(red: 0.045, green: 0.044, blue: 0.043) */
+    --bg: #0b0b0b;
+    /* CoinFlipPalette.cardBackground — Color(red: 0.105, green: 0.102, blue: 0.099).
+       Raised with the app on 2026-12-12 (a7c606b): the old #151414 all but
+       vanished against the page in daylight. */
+    --card: #1b1a19;
+    /* CoinFlipPalette.cardBackgroundTop — the lit top of a card */
+    --card-top: #222120;
+    /* .coinFlipCard()'s fill: lit from above, so a card reads as a surface
+       rather than a hole in the page */
+    --card-surface: linear-gradient(to bottom, var(--card-top), var(--card));
+    /* CoinFlipPalette.cardStroke — white at 8% */
+    --stroke: rgba(255, 255, 255, 0.08);
+    /* CoinFlipPalette.bronze */
+    --bronze: #c7a361;
+    --bronze-light: #e3c48a;
+    --bronze-deep: #7a5c33;
+    /* CoinFlipPalette.textPrimary / .textSecondary */
+    --text: rgba(255, 255, 255, 0.95);
+    --text-dim: rgba(255, 255, 255, 0.5);
+    /* CoinFlipPalette.lockedTint */
+    --locked: #d9665c;
+
+    --measure: 34rem;
+    /* CoinFlipMetrics: 20 for cards, 16 for compact rows */
+    --radius: 20px;
+    --radius-compact: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system,
+                 "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    /* The app is Dark-only and so is this. Telling the browser means form
+       controls and scrollbars come out dark too, rather than being the one
+       bright thing on the page. */
+    color-scheme: dark;
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+    width: 100%;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+main { display: block; }
+
+/*
+    One rhythm for the whole page. 40px rather than the 56 this started at:
+    consecutive sections each contribute their padding, so 56 meant ~170px of
+    nothing between every two thoughts, and the page read as further apart than
+    it is. Section headings carry no top margin of their own for the same
+    reason — the padding is already the gap.
+*/
+section { padding: 40px 0; }
+
+/* Prose pages (help, privacy, Impressum) read better narrow than wide. */
+.prose { max-width: var(--measure); }
+.prose p, .prose li { color: var(--text-dim); }
+.prose strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--stroke);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.brand svg { display: block; }
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    font-size: 0.95rem;
+}
+
+.site-nav a { color: var(--text-dim); text-decoration: none; }
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--bronze-light); }
+.site-nav a[aria-current="page"] { color: var(--text); }
+
+/* The language switch is a plain link, not a script: one file per language
+   means the other language always has a real URL to point at. */
+.lang-switch {
+    color: var(--bronze);
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3 { line-height: 1.2; font-weight: 600; margin: 0 0 0.4em; }
+
+h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
+h3 { font-size: 1.15rem; }
+
+/* Prose pages have no section padding between headings, so there the top
+   margin is the only thing separating one topic from the next. */
+.prose h2 { margin-top: 1.8em; }
+.prose h3 { margin-top: 1.6em; }
+.prose h2:first-of-type { margin-top: 0; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--bronze); }
+a:hover, a:focus-visible { color: var(--bronze-light); }
+
+.lede {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: var(--measure);
+}
+
+/*
+    The one sentence that has to land: what the app actually does, said in full
+    before any argument for it. Brighter and larger than the reasoning under
+    it, because a visitor who reads exactly one line should read this one.
+*/
+.pitch {
+    font-size: clamp(1.15rem, 2.2vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--text);
+    max-width: var(--measure);
+    margin-bottom: 0.9em;
+}
+
+/* The source under a claim. Small, dim, and never the point. */
+.source {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    max-width: var(--measure);
+}
+
+.eyebrow {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 12px;
+}
+
+.updated { color: var(--text-dim); font-size: 0.9rem; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+    padding: 56px 0 44px;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+    align-items: center;
+}
+
+@media (min-width: 52rem) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; padding: 80px 0 60px; }
+}
+
+.hero-art { display: flex; justify-content: center; }
+
+/*
+    The real coin, not a drawing of it.
+
+    assets/coin-3d.png is a render of the app's own SceneKit geometry under the
+    app's own studio lighting, from the pose the dashboard rests at — see
+    website/README.md for how it was produced. The flat SVG outline it replaces
+    was accurate and sold the thing short: the coin is the one object in this
+    app people are meant to want.
+*/
+.coin-display {
+    width: min(360px, 80vw);
+    height: auto;
+    display: block;
+    /* No filter. There were two blurred drop shadows here (60 and 70 px)
+       on an image that floats forever, and an iPhone has to rebuild that
+       when the page comes back from a swipe — suspected of the second of
+       dead touch after swiping back (2026-12-13). The bronze glow lives in
+       `.coin-stage::before` as a plain gradient instead, and the dark shadow
+       was all but invisible on this background anyway. */
+}
+
+/* ---------- Buttons ---------- */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, var(--bronze-light), var(--bronze));
+    color: #1a1308;
+}
+
+.btn-primary:hover, .btn-primary:focus-visible { color: #1a1308; filter: brightness(1.06); }
+
+.btn-secondary {
+    border-color: var(--stroke);
+    color: var(--text);
+    background: var(--card);
+}
+
+.btn-secondary:hover, .btn-secondary:focus-visible { color: var(--bronze-light); }
+
+/*
+    The App Store badge before there is an App Store listing.
+
+    Deliberately not a link: a dead href on a published page is worse than an
+    honest "not yet". Swapping it for the real button is one edit — see the
+    comment beside it in index.html.
+*/
+.btn-soon {
+    background: var(--card);
+    border-color: var(--stroke);
+    color: var(--text-dim);
+    cursor: default;
+}
+
+/* ---------- Cards ---------- */
+
+.cards {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-top: 26px;
+}
+
+.card {
+    background: var(--card-surface);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+
+.card-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 14px;
+    color: var(--bronze);
+}
+
+/* ---------- Coin row ---------- */
+
+/*
+    The six coins above the feature cards: no frame, no card — they stand on
+    the page itself. Six across where there is room, three and three on a
+    phone (the coins would be too small to read at six across 340px).
+*/
+.coin-row {
+    list-style: none;
+    margin: 26px 0 8px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 12px;
+}
+
+@media (min-width: 40rem) {
+    .coin-row { grid-template-columns: repeat(6, 1fr); }
+}
+
+.coin-row li {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.coin-row img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+.coin-row span {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Showcases ---------- */
+
+/*
+    Streak, recaps and widget: text beside the real thing, rendered from the
+    app's own views. No device frame and no extra box — the streak card and
+    the recap card are already cards, and the widgets sit on the page colour
+    with only a hairline, the way they sit on a home screen.
+
+    On a phone each is text then picture. On wide screens text and picture
+    sit side by side, and the side alternates, so three in a row read as a
+    walk down the page rather than a list.
+*/
+.showcases {
+    display: grid;
+    gap: 48px;
+    margin-top: 56px;
+}
+
+.showcase {
+    display: grid;
+    gap: 22px;
+    align-items: center;
+}
+
+.showcase h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.showcase p { margin: 0; color: var(--text-dim); max-width: 26rem; }
+
+.showcase-art {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.showcase-art img { display: block; height: auto; max-width: 100%; }
+
+.shot-streak { width: 400px; }
+.shot-recap  { width: 270px; }
+.shot-widget-medium { width: 364px; }
+.shot-widget-small  { width: 170px; }
+
+/* The widgets' own background is the page's colour, so without a hairline
+   they would have no edge at all. Radii are the widget's 22 pt corner as a
+   share of each size. */
+.shot-widget-medium,
+.shot-widget-small {
+    outline: 1px solid rgba(255, 255, 255, 0.14);
+    outline-offset: -1px;
+}
+.shot-widget-medium { border-radius: 6.04% / 12.94%; }
+.shot-widget-small  { border-radius: 12.94%; }
+
+/*
+    The two widgets overlapping, the small one laid over the medium one's
+    bottom-right corner (2026-12-14). Measured on the renders so nothing is
+    hidden: the medium widget's last row ends 120 pt down its 170, so the
+    small one may cover its bottom 34 pt and right 100 pt, and the small
+    one's own text starts 42 pt down, below the part that overhangs. The box
+    is 434 × 306 pt in widget points and everything inside is a share of it,
+    so the overlap scales with the picture on a narrow phone.
+*/
+.widget-stack {
+    position: relative;
+    width: min(434px, 100%);
+    aspect-ratio: 434 / 306;
+}
+
+/* A warm light behind the pair, as behind the coins. The widgets' own
+   background is the page's colour, so on the bare page they had almost no
+   edge; this is the stand-in for the wallpaper they sit on in real life. */
+.widget-stack::before {
+    content: "";
+    position: absolute;
+    inset: -14% -10%;
+    z-index: -1;
+    background:
+        radial-gradient(closest-side at 42% 40%, rgba(199, 163, 97, 0.26), rgba(199, 163, 97, 0.08) 60%, transparent 85%);
+    pointer-events: none;
+}
+
+.widget-stack { isolation: isolate; }
+
+.widget-stack img { position: absolute; max-width: none; }
+.widget-stack .shot-widget-medium { width: 83.87%; left: 0; top: 0; }
+.widget-stack .shot-widget-small {
+    width: 39.17%;
+    right: 0;
+    bottom: 0;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 52rem) {
+    .showcase {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    .showcase:nth-child(even) .showcase-text { order: 2; }
+}
+
+/* ---------- Win clip ---------- */
+
+/*
+    The Gold win under the three steps. The clip's background is the page's
+    own colour, and a radial mask takes its square edges away, so the burst
+    reads as happening on the page rather than in a box.
+*/
+.win-stage {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.win-video {
+    width: min(420px, 92vw);
+    height: auto;
+    aspect-ratio: 1;
+    display: block;
+    background: var(--bg);
+    -webkit-mask: radial-gradient(closest-side, #000 62%, transparent 100%);
+            mask: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 26px 0 0;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.steps li {
+    counter-increment: step;
+    background: var(--card-surface);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.steps li::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    border: 1px solid var(--bronze-deep);
+    color: var(--bronze);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.steps h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.steps p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+
+/*
+    Wide screens: the three steps stacked on the left, the Gold win beside
+    them, so the falling coin has the text it illustrates next to it rather
+    than standing alone in a band of empty page (2026-12-14). Each step puts
+    its number beside its text here, which keeps the column about as tall as
+    the clip. On a phone nothing changes: steps, then the clip under them.
+*/
+@media (min-width: 52rem) {
+    .how-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-top: 26px;
+    }
+
+    .how-layout .steps {
+        margin: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .how-layout .steps li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 16px;
+        align-items: start;
+        padding: 20px 24px;
+    }
+
+    .how-layout .steps li::before {
+        grid-row: span 2;
+        margin-bottom: 0;
+    }
+
+    .how-layout .win-stage { margin-top: 0; }
+    .how-layout .win-video { width: 100%; max-width: 440px; }
+}
+
+/* ---------- Claims ---------- */
+
+/*
+    The differences from every other screen-time app, one per row.
+
+    Deliberately not cards: each row is a complete claim followed by its
+    one-sentence backing, which is the shape a person skims *and* the shape a
+    language model can lift intact. Boxing them would invite a shorter, vaguer
+    line per box.
+*/
+.claims {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.claims li {
+    border-left: 2px solid var(--bronze-deep);
+    padding: 14px 0 14px 20px;
+}
+
+.claims h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.claims p { margin: 0; color: var(--text-dim); }
+
+/* ---------- FAQ ---------- */
+
+.faq { margin-top: 32px; }
+
+.faq details {
+    border-bottom: 1px solid var(--stroke);
+    padding: 4px 0;
+}
+
+/* Closed by default since 2026-11-26, on his call: two dozen open answers is
+   a very long scroll and no overview, where the list of questions is both.
+   The reasoning it replaces was that a closed answer hides from in-page
+   search — which the page's own search field now handles, since it opens
+   every answer it matches. Crawlers index closed `details` content either
+   way, and the `FAQPage` markup carries the answers regardless. */
+.faq summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+/* The plus is drawn, not typed: two bronze bars, so that opening an answer
+   can fold the upright one away and turn the plus into a minus, rather than
+   swapping one character for another. */
+.faq summary::after {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 0.35em;
+    background:
+        linear-gradient(var(--bronze), var(--bronze)) center / 100% 2px no-repeat,
+        linear-gradient(var(--bronze), var(--bronze)) center / 2px 100% no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* No turn: the upright bar simply draws in towards the middle and the plus
+   is a minus. Spinning it was tried first and read as restless. */
+.faq details[open] summary::after {
+    background-size: 100% 2px, 2px 0%;
+}
+
+/* Closing: back to a plus as the answer starts to fold, not once it is gone. */
+.faq details.is-closing summary::after {
+    background-size: 100% 2px, 2px 100%;
+}
+
+/* Opening and closing an answer is animated by search.js (it needs the
+   height, which CSS cannot animate to `auto` in every browser yet). Without
+   the script they simply open and close. */
+
+.faq details > div { padding-bottom: 16px; }
+.faq details p { color: var(--text-dim); margin: 0 0 0.8em; }
+.faq details p:last-child { margin-bottom: 0; }
+
+/* ---------- Jump list ---------- */
+
+/*
+    Only the help page has one, and only because it is the App Store support
+    URL: people arrive there with one thing having gone wrong, and the six
+    group headings are what gets them past the other twenty questions.
+
+    Deliberately quiet — a box, not a sidebar. It is a shortcut past the page,
+    not a second reading of it.
+*/
+.toc {
+    background: var(--card-surface);
+    position: relative;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-compact);
+    padding: 18px 20px;
+    margin: 28px 0 0;
+}
+
+/* The group headings below are `h2` as well, so this one is held down to
+   label size rather than competing with them. */
+.prose .toc h2 {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 600;
+}
+
+.toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+}
+
+.toc a { color: var(--bronze); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--bronze-light); }
+
+/* The same bronze edge light the home page's cards carry, run once as the
+   page opens. Nothing waits on it. */
+.toc::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: var(--radius-compact);
+    right: var(--radius-compact);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(227, 196, 138, 0.7), transparent);
+    opacity: 0.35;
+    animation: edge-light 1.4s ease-out 0.2s both;
+    pointer-events: none;
+}
+
+/* Jumping to a group glides there instead of cutting, and stops short of
+   the very top so the heading is not jammed against the window edge. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+.faq-group, .prose h2[id] { scroll-margin-top: 24px; }
+
+/* ---------- Search ---------- */
+
+/*
+    Help page only, and only as an enhancement — the form ships `hidden` and
+    `search.js` reveals it, so nobody without JavaScript meets a field that
+    cannot search.
+*/
+.search { margin: 24px 0 0; }
+
+.search-field {
+    width: 100%;
+    padding: 13px 16px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    /* Safari gives a search input a pill shape and an inner shadow of its
+       own, neither of which belongs on a dark card. */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-field::placeholder { color: var(--text-dim); }
+
+.search-field:focus-visible {
+    outline: none;
+    border-color: var(--bronze);
+}
+
+/* Empty until something is typed, so it must not reserve a line of its own
+   while it has nothing to say. */
+/* The status line keeps its room whether or not it has anything to say.
+   It used to collapse when empty, so the first letter typed pushed the jump
+   list and every question below it down a line, and clearing the field
+   pulled them back up — the page jumping under the reader on every edit.
+   One line is reserved where messages fit on one line; two on a phone, where
+   "Nothing matches …" wraps. */
+.prose .search-status {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    min-height: 1.5em;
+    color: var(--text-dim);
+}
+
+@media (max-width: 40rem) {
+    .prose .search-status { min-height: 3em; }
+}
+
+/* The field shows from the first frame wherever scripts run, rather than
+   appearing once search.js has loaded and shoving the page down. The form
+   still ships `hidden`, so with scripting off nobody sees a dead field. */
+@media (scripting: enabled) {
+    .search[hidden] { display: block; }
+}
+
+/* ---------- FAQ groups ---------- */
+
+/*
+    Each heading and its questions are one element so a search can hide the
+    pair together — a heading left standing over nothing reads as a section
+    that failed to load.
+
+    Every group heading is now the first `h2` of its own parent, which is
+    exactly what `.prose h2:first-of-type` zeroes the top margin of. Put the
+    gap back here rather than weakening that rule, which is doing its job on
+    every other page.
+*/
+.prose .faq-group h2 { margin-top: 1.8em; }
+
+/* ---------- Callout ---------- */
+
+.note {
+    background: var(--card-surface);
+    border: 1px solid var(--stroke);
+    border-left: 3px solid var(--bronze);
+    border-radius: var(--radius-compact);
+    padding: 18px 20px;
+    margin: 24px 0;
+}
+
+.note p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+
+/* A placeholder the publisher still has to fill in. Loud on purpose. */
+.todo {
+    background: rgba(217, 102, 92, 0.08);
+    border: 1px dashed var(--locked);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 24px 0;
+    color: var(--locked);
+    font-size: 0.9rem;
+}
+
+.todo p { color: inherit; margin: 0 0 0.6em; }
+.todo p:last-child { margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    border-top: 1px solid var(--stroke);
+    padding: 32px 0;
+    margin-top: 24px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.site-footer a { color: var(--text-dim); text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--bronze-light); }
+
+/* ---------- Motion (home pages only) ---------- */
+
+/*
+    Two ideas and nothing else: things arrive as you scroll to them, and bronze
+    light falls on them as they do — the same top light the app's cards carry,
+    and the same quiet sweep the dashboard runs along the streak arc when it
+    opens. Decided 2026-12-13: no tossable coin, no gallery row.
+
+    The scroll reveals come from assets/reveal.js (see below for why not CSS
+    scroll timelines). Nothing is hidden by the stylesheet alone: only the
+    script adds the hidden state, so without it — or with reduced motion,
+    where it does nothing — everything is visible and still.
+
+    Help, privacy and the legal pages carry none of this on purpose. People
+    arrive there with a question, and a page that fades in is a page that
+    makes them wait for the answer.
+*/
+
+/* The coin: arrives once, catches the light once, then barely breathes. */
+.coin-stage {
+    position: relative;
+    animation: coin-float 5s ease-in-out 1.4s infinite alternate;
+}
+
+/* A bronze halo behind the coin, as if it were lit from the page. */
+.coin-stage::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(199, 163, 97, 0.20), rgba(199, 163, 97, 0.06) 55%, transparent 75%);
+    animation: halo-breathe 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* A band of light crossing the coin, cut to the coin's own silhouette by
+   masking with the same image, so it never spills onto the page. Invisible
+   unless animated. */
+.coin-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 236, 200, 0.55) 50%, transparent 62%) no-repeat;
+    background-size: 300% 100%;
+    background-position: 130% 0;
+    -webkit-mask: url("/assets/coin-3d.png?v=2") center / contain no-repeat;
+            mask: url("/assets/coin-3d.png?v=2") center / contain no-repeat;
+    /* The same coin as AVIF (30 KB instead of 480 KB), matching the <picture>
+       in the hero. Browsers that can't read image-set() with type() drop these
+       two lines and keep the PNG above. */
+    -webkit-mask-image: image-set(url("/assets/coin-3d.avif?v=1") type("image/avif"), url("/assets/coin-3d.png?v=2") type("image/png"));
+            mask-image: image-set(url("/assets/coin-3d.avif?v=1") type("image/avif"), url("/assets/coin-3d.png?v=2") type("image/png"));
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    animation: coin-sheen 1.6s cubic-bezier(0.4, 0, 0.2, 1) 1.1s 1 both;
+}
+
+.home .hero-art { animation: coin-arrive 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* The hero text rises in, line by line, just ahead of the coin. */
+.home .hero > div:first-child > * {
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.home .hero > div:first-child > :nth-child(2) { animation-delay: 0.08s; }
+.home .hero > div:first-child > :nth-child(3) { animation-delay: 0.16s; }
+.home .hero > div:first-child > :nth-child(4) { animation-delay: 0.24s; }
+.home .hero > div:first-child > :nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes coin-arrive {
+    from { opacity: 0; transform: translateY(-24px) scale(0.94) rotate(-8deg); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes coin-float {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(-16px) rotate(-1.5deg); }
+}
+
+@keyframes halo-breathe {
+    from { opacity: 0.65; transform: scale(0.96); }
+    to   { opacity: 1;    transform: scale(1.04); }
+}
+
+@keyframes coin-sheen {
+    0%   { opacity: 0; background-position: 130% 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    /* Hidden, not just transparent, once it has passed: a finished sheen
+       should cost nothing — no masked layer kept alive for the page's life. */
+    100% { opacity: 0; background-position: -30% 0; visibility: hidden; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Cards: a hair of bronze light along the top edge — the lit side of the
+   app's top-lit gradient, made visible. Static unless the browser can drive
+   it from scroll, below. */
+.home .card,
+.home .steps li {
+    position: relative;
+    /* `translate`, not `transform`: the scroll reveal owns `transform`, and
+       a filled animation would silently win over a hover. */
+    transition: border-color 0.3s ease, translate 0.3s ease;
+}
+
+.home .card::before,
+.home .steps li::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: var(--radius);
+    right: var(--radius);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(227, 196, 138, 0.7), transparent);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .home .card:hover,
+    .home .steps li:hover {
+        border-color: rgba(199, 163, 97, 0.28);
+        translate: 0 -2px;
+    }
+}
+
+/*
+    The scroll reveals are driven by assets/reveal.js (2026-12-13), not by
+    CSS scroll timelines, which is what they first were. On an iPhone, coming
+    back to this page with a swipe sometimes left the headings stuck in their
+    hidden first frame until the page was scrolled — the scroll timeline was
+    not live again yet. The script only ever hides what starts *below the
+    screen*, shows everything at once when the page comes back from the
+    back-forward cache, and does nothing at all with reduced motion or
+    without scripting, so the failure mode is a page that is simply there.
+
+    `--d` is the stagger the script gives siblings in a row; it delays the
+    arrival, never a hover.
+*/
+/* The steps are named as well: `.home .steps li` above is more specific than
+   `.home .js-reveal`, and its hover-only transition was winning, so the step
+   cards popped in instead of fading. */
+/* Opacity runs on its own, gentler curve (2026-12-16). With the rise's
+   fast-start curve, a bright heading was almost fully there within 0.15 s —
+   frame by frame on an iPhone recording it read as a jump rather than a fade.
+   Dim body text hid it; white headings didn't. */
+.home .js-reveal,
+.home .steps li.js-reveal {
+    transition:
+        opacity 1s cubic-bezier(0.35, 0, 0.25, 1),
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        translate 0.3s ease;
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s;
+}
+
+.home .js-reveal.reveal-pending {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+/* The edge light runs out from the centre as a card arrives, flares, and
+   settles to the faint line it keeps. */
+.home .card.reveal-pending::before,
+.home .steps li.reveal-pending::after { opacity: 0; }
+
+.home .card.revealed::before,
+.home .steps li.revealed::after {
+    animation: edge-light 1.4s ease-out calc(var(--d, 0s) + 0.3s) both;
+}
+
+/* Each step's number lights up just after its card has arrived. */
+.home .steps li.revealed::before {
+    animation: step-lit 0.9s ease-out calc(var(--d, 0s) + 0.5s) both;
+}
+
+/* Each claim's rule warms to bronze while it is the one being read — the
+   script marks the claim crossing the middle of the screen. */
+.home .claims li.js-reveal {
+    transition:
+        opacity 1s cubic-bezier(0.35, 0, 0.25, 1),
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-left-color 0.6s ease;
+    transition-delay: var(--d, 0s), var(--d, 0s), 0s;
+}
+
+.home .claims li.is-reading { border-left-color: var(--bronze); }
+
+/* The coins rise out of the page rather than slide in: further, slower and
+   from a little smaller, so they read as surfacing from the background. Once
+   up, each floats on its own phase so the row never moves in lockstep. */
+.home .coin-row li.js-reveal {
+    transition:
+        opacity 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0s), var(--d, 0s);
+}
+
+.home .coin-row li.reveal-pending {
+    opacity: 0;
+    transform: translateY(56px) scale(0.82);
+}
+
+/* A soft bronze light under each coin, as under the hero coin. */
+.home .coin-row li::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(100%, 150px);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(199, 163, 97, 0.14), transparent 75%);
+    pointer-events: none;
+}
+
+.home .coin-row li.revealed img {
+    animation: coin-bob 4.5s ease-in-out calc(var(--d, 0s) * 7 + 1.2s) infinite alternate;
+}
+
+@keyframes coin-bob {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-8px); }
+}
+
+/* The text pages (help, privacy, legal notice): the home page's fade and
+   rise, nothing else. Scoped to `.prose` so none of the home page's card and
+   coin effects can leak onto running text. */
+.prose .js-reveal {
+    transition:
+        opacity 1s cubic-bezier(0.35, 0, 0.25, 1),
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.prose .js-reveal.reveal-pending {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+/* A return to the page (reveal.js): everything simply is where it was, with
+   no fade — `!important` because the rules above set the transitions with
+   more specific selectors. */
+.reveal-quiet .js-reveal { transition: none !important; }
+
+@keyframes edge-light {
+    0%   { opacity: 0;    transform: scaleX(0.1); }
+    60%  { opacity: 1;    transform: scaleX(1); }
+    100% { opacity: 0.35; transform: scaleX(1); }
+}
+
+@keyframes step-lit {
+    from { border-color: var(--bronze-deep); box-shadow: none; }
+    to   { border-color: var(--bronze); box-shadow: 0 0 18px rgba(199, 163, 97, 0.35); }
+}
+
+
+/* ---------- Accessibility ---------- */
+
+:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--card);
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 0 0 12px 0;
+    z-index: 10;
+}
+
+.skip-link:focus { left: 0; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* The pseudo-elements are named because `*` does not reach them, and the
+       coin's halo, sheen and the cards' edge lights all live there. */
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The hero coin sits in a <picture> (AVIF with a PNG fallback). display:
+   contents keeps the <img> laid out as if it were still the stage's direct
+   child, so none of the coin's sizing or animation rules had to change. */
+.coin-stage picture {
+    display: contents;
+}

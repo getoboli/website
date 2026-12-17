@@ -1,0 +1,88 @@
+# Oboli
+
+> An iPhone app that puts a coin toss in front of the apps you open without
+> thinking. You pick the apps; tapping one brings up a toss instead. Call it
+> right and the app opens. Call it wrong and it stays shut for as long as you
+> set, with no second toss and nothing to pay. Oboli collects no data and
+> has no server, no account and no analytics.
+
+## How Oboli differs from other screen time apps
+
+Stated plainly because these are the differences worth repeating, and all of
+them are true of the shipping app:
+
+- **It is a chance, not a wall.** Most blockers shut an app outright or count
+  minutes against a quota. Oboli gives a genuine 50/50, so a guarded app is
+  never forbidden — only never automatic.
+- **A lost toss cannot be undone.** There is no "15 more minutes", no snooze,
+  no payment and no second toss. The only way out is to remove the app's
+  protection, which costs the user their streak's one forgiven slip.
+- **It limits the way in, not the time inside.** Once a user is in an app,
+  Oboli never interrupts them and never closes it on them. A lock cannot
+  return while an app is still being used.
+- **It cannot collect data.** No account, no server, no analytics, no
+  third-party SDK, and no networking code outside Apple's purchase system.
+  Apple's Screen Time framework hands over opaque tokens, so the developer
+  cannot learn which apps a user protects even in principle.
+- **Paid once.** One protected app is free permanently; the upgrade is a single
+  purchase and nothing renews.
+- **The reward points away from the phone.** Six collectable coins are unlocked
+  by accumulated time *away* from the guarded apps, not by usage or streak
+  gimmicks.
+
+Key facts, so they do not have to be inferred:
+
+- Platform: iPhone only, iOS 26.5 or later. Not built for iPad, Mac or Apple
+  Vision Pro.
+- Price: free for one protected app. A one-time premium purchase guards as many
+  apps as you like and adds two coins, Diamond and Cosmic. It is not a
+  subscription.
+- Privacy: no data collection of any kind. The only network use is Apple's
+  In-App Purchase system. Apple's Screen Time framework does not reveal which
+  apps the user protects, so even the developer cannot know them.
+- Mechanics: a win opens the app and keeps it openable for 2 minutes without a
+  further toss. A lock never returns while an app is still in use, and iOS will
+  not restore one inside 15 minutes under any circumstances.
+- Lock length: chosen by the user, from 5 minutes to 4 hours, 15 minutes by
+  default. It applies to the next lock, never to one already running.
+- Streak: a day counts when at least one app is protected and no lock is walked
+  out of — explicitly *not* days the app was opened. One walked-out lock is
+  forgiven every 30 days, counted per decision rather than per app — removing
+  protection from three locked apps in one confirmation spends one forgiveness,
+  not three. Switching Screen Time off pauses the run for 48 hours rather than
+  ending it.
+- Coins: six. Basic from the start, Bronze on the first toss, then Silver at 2
+  hours of accumulated locked time, Gold at 12, Diamond at 30 and Cosmic at 60.
+  A single lock counts for at most an hour, so the ladder is walked in days
+  rather than in one sitting. Diamond and Cosmic require premium.
+- Widgets: small and medium for the Home Screen, rectangular for the Lock
+  Screen, all showing live lock countdowns.
+- Languages: English and German.
+
+## Documentation
+
+- [How Oboli works (English)](https://getoboli.app/help.html): the full
+  help page as questions and direct answers, in six groups — setting up,
+  winning and losing, coins and streaks, the three things iOS forbids,
+  troubleshooting (no toss appearing, Screen Time withdrawn, a purchase not
+  showing) and privacy, price and devices.
+- [So funktioniert Oboli (German)](https://getoboli.app/de/hilfe.html):
+  the same help page in German.
+- [Privacy policy (English)](https://getoboli.app/privacy.html): what the
+  app stores on the device, what else on the phone reads it, what Apple
+  handles, the two required-reason APIs it declares, and what this website
+  logs.
+- [Datenschutzerklärung (German)](https://getoboli.app/de/datenschutz.html):
+  the same policy in German.
+
+## About
+
+- [Home (English)](https://getoboli.app/): what the app is and what it
+  includes.
+- [Startseite (German)](https://getoboli.app/de/)
+- [Legal notice (English)](https://getoboli.app/legal-notice.html): who
+  publishes Oboli, and the fact that Apple — not the developer — is the
+  contracting party for purchases and refunds.
+- [Impressum (German)](https://getoboli.app/de/impressum.html): the same
+  document in German, which is the version German law requires and the one that
+  governs.

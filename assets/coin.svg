@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The Oboli mark, traced from CoinGlyph in CoinArt.swift.
+
+    One open circle plus a vertical centre line. The two gaps are the point and
+    not a rendering fault: the glyph opens at roughly 11:59 and 5:59, which is
+    CoinGlyph.gap = 14 degrees at each end. Stroke width is 5 against a 100-unit
+    box, matching CoinMark's `size * 0.05`.
+
+    If CoinGlyph.gap ever changes in the app, change it here too — the app has
+    a comment saying the same thing about its own two copies.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"
+     aria-label="Oboli" fill="none" stroke="currentColor"
+     stroke-width="5" stroke-linecap="round">
+    <circle cx="50" cy="50" r="48"/>
+    <path d="M50 26 L50 74"/>
+    <path d="M50 26 A24 24 0 0 1 55.81 73.29"/>
+    <path d="M44.19 26.71 A24 24 0 0 0 50 74"/>
+</svg>

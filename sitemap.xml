@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Every page is listed once per language, and each entry names all its
+    language variants with xhtml:link. A sitemap that lists the German page
+    without saying it is the German version of the English one invites the two
+    to be read as duplicates.
+
+    lastmod has to be maintained by hand. A wrong date is worse than none, so
+    if a page changes and you cannot be bothered, delete the element rather
+    than leaving it stale.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+    <url>
+        <loc>https://getoboli.app/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/"/>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/de/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/"/>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/help.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/help.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/hilfe.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/help.html"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/de/hilfe.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/help.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/hilfe.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/help.html"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/privacy.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/privacy.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/datenschutz.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/privacy.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/de/datenschutz.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/privacy.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/datenschutz.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/privacy.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <!--
+        x-default points at the English page like every other pair here, even
+        though the German one is the legally binding version: x-default is about
+        which page an unmatched visitor should land on, not which text governs.
+    -->
+    <url>
+        <loc>https://getoboli.app/legal-notice.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/impressum.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/legal-notice.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+    <url>
+        <loc>https://getoboli.app/de/impressum.html</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://getoboli.app/legal-notice.html"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://getoboli.app/de/impressum.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://getoboli.app/legal-notice.html"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+
+</urlset>

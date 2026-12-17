@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oboli: the coin toss app blocker for less screen time</title>
+<meta name="description" content="Oboli is an iPhone screen time app that puts a real 50/50 coin toss in front of the apps you open without thinking. Win and the app opens; lose and it stays locked. No account, no data collection, paid once.">
+
+<link rel="canonical" href="https://getoboli.app/">
+<link rel="alternate" hreflang="en" href="https://getoboli.app/">
+<link rel="alternate" hreflang="de" href="https://getoboli.app/de/">
+<link rel="alternate" hreflang="x-default" href="https://getoboli.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oboli — let the coin decide, not the habit">
+<meta property="og:description" content="A coin toss in front of the apps you open without thinking. Win and the app opens. Lose and it stays shut.">
+<meta property="og:url" content="https://getoboli.app/">
+<meta property="og:image" content="https://getoboli.app/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oboli – Leave it to chance.">
+<meta property="og:site_name" content="Oboli">
+<meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="de">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<script src="/assets/reveal.js?v=14" defer></script>
+
+<!--
+    Structured data, kept to what is true today. No price (the tier is not
+    published yet) and deliberately no aggregateRating — inventing one is both
+    a lie and a manual-action risk.
+-->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Oboli",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "iOS 26.5 or later",
+    "url": "https://getoboli.app/",
+    "description": "Oboli is an iPhone screen time app that puts a real 50/50 coin toss in front of the apps you open without thinking. Win and the app opens; lose and it stays locked for as long as you chose, with no way to undo it. Unlike blockers and timers, it limits the way in rather than your time inside. No account, no server and no data collection, and Apple's Screen Time framework never reveals which apps were chosen. One app is free; the upgrade is a one-time purchase rather than a subscription.",
+    "featureList": [
+        "A real 50/50 coin toss in front of chosen apps",
+        "A lost toss cannot be undone — no snooze, no payment",
+        "Limits access, never interrupts you while using an app",
+        "Six collectable coins unlocked by time away from your apps",
+        "Home screen and Lock Screen widgets with live lock countdowns",
+        "Statistics, streaks and shareable weekly and yearly recaps",
+        "No account, no server, no analytics, no tracking"
+    ],
+    "inLanguage": ["en", "de"],
+    "author": {
+        "@type": "Person",
+        "name": "Moritz Schmidt"
+    },
+    "offers": {
+        "@type": "Offer",
+        "category": "Free with in-app purchase"
+    }
+}
+</script>
+</head>
+<body class="home">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+    <header class="site-header">
+        <a class="brand" href="/">
+            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true" style="color: var(--bronze)">
+                <circle cx="50" cy="50" r="48"/>
+                <path d="M50 26 L50 74"/>
+                <path d="M50 26 A24 24 0 0 1 55.81 73.29"/>
+                <path d="M44.19 26.71 A24 24 0 0 0 50 74"/>
+            </svg>
+            Oboli
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/help.html">Help</a>
+            <a href="/privacy.html">Privacy</a>
+            <a class="lang-switch" href="/de/" hreflang="de" lang="de">Deutsch</a>
+        </nav>
+    </header>
+</div>
+
+<main id="main">
+
+    <div class="wrap">
+        <div class="hero">
+            <div>
+                <span class="eyebrow">For iPhone</span>
+                <h1>Want to open an app? Toss a coin.</h1>
+                <!--
+                    The mechanic in full, before any argument for it. A visitor
+                    who reads one line reads this one, so it has to carry the
+                    whole thing: what stands in the way, and what each outcome
+                    does.
+                -->
+                <p class="pitch">
+                    Oboli puts a real 50/50 toss between you and the apps you
+                    open without thinking. Win and the app opens. Lose and it
+                    stays locked for as long as you chose.
+                </p>
+                <p class="lede">
+                    Because most of the time, opening it wasn't a decision. It
+                    was a habit.
+                </p>
+                <div class="actions">
+                    <!--
+                        TODO before publishing: once the app has an App Store ID,
+                        replace this span with the real button and delete it:
+
+                        <a class="btn btn-primary"
+                           href="https://apps.apple.com/app/id6802607943">
+                            Download on the App Store
+                        </a>
+                    -->
+                    <span class="btn btn-soon">Coming to the App Store</span>
+                    <a class="btn btn-secondary" href="/help.html">Questions &amp; answers</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="coin-stage">
+                    <picture>
+                    <source srcset="/assets/coin-3d.avif?v=1" type="image/avif">
+                    <img class="coin-display" src="/assets/coin-3d.png?v=2"
+                         width="1000" height="1000" fetchpriority="high"
+                         alt="The Oboli coin: a dark gold coin with a milled edge, the Oboli mark raised on its face and a ring of runes around it.">
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="cost">
+            <h2 id="cost">Nearly three hours a day. Over forty days a year.</h2>
+            <!--
+                The figure is quoted from the primary source rather than from an
+                aggregator, and the weekly number is the one DataReportal
+                actually publishes — the daily and yearly framings are arithmetic
+                on it, which is why they are shown as such. Check the current
+                edition before publishing; this is the October 2026 data.
+            -->
+            <p class="lede">
+                That is what DataReportal's <em>Digital 2027</em> report gives as
+                the average social media user's week: 19 hours and 18 minutes —
+                close to three hours a day, and more than forty full days a
+                year. Not decided, just spent.
+            </p>
+            <p class="source">
+                Source: <a href="https://datareportal.com/social-media-users"
+                rel="nofollow noopener" target="_blank">DataReportal, Digital 2027
+                Global Overview Report</a> (data as of October 2026).
+            </p>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <!--
+                Deliberately not the app's own guide text. That copy is written
+                to be complete, because inside the app it is the only
+                explanation there is; here it only has to get someone to the
+                help page. One line each.
+            -->
+            <div class="how-layout">
+                <ol class="steps">
+                    <li>
+                        <h3>Pick your apps</h3>
+                        <p>The ones you open without thinking.</p>
+                    </li>
+                    <!--
+                        Not "Tap one, get a coin": in an app that also hands out
+                        six collectable coins, "get a coin" reads as receiving one.
+                        The heading has to say the *substitution* — the toss
+                        arrives instead of the app.
+                    -->
+                    <li>
+                        <h3>The coin comes up instead</h3>
+                        <p>Heads or tails, called before the throw.</p>
+                    </li>
+                    <li>
+                        <h3>Win or lose</h3>
+                        <p>Win and it opens. Lose and it's shut until your timer runs out.</p>
+                    </li>
+                </ol>
+                <!--
+                    The Gold coin's real win, recorded from the app on an iPhone
+                    (Release, no debugger, QuickTime over cable, 2026-12-14; 60 fps, 1024 px) and cut to the coin: it drops in, lands, and the
+                    rays open. No frame — the clip's own background is the page's
+                    #0b0b0b and its edges are masked away. Not autoplay: reveal.js
+                    plays it from the start each time it scrolls into view and
+                    pauses it when it leaves. With reduced motion or without
+                    scripting the poster, the burst at its fullest, stands instead.
+                -->
+                <div class="win-stage">
+                    <video class="win-video" src="/assets/gold-win.mp4?v=2"
+                           poster="/assets/gold-win.jpg?v=2" width="1024" height="1024"
+                           muted loop playsinline preload="metadata"
+                           aria-label="A won toss with the Gold coin: it lands and golden rays and a ring of light burst out around it."></video>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <!--
+            The comparison section, and the one most likely to be quoted
+            somewhere else — by a person deciding between apps, or by a search
+            engine or assistant answering "which screen time app should I use".
+
+            Each row is a complete, checkable claim. That is the whole
+            technique: there is no markup that makes an assistant recommend an
+            app, but an assistant can only repeat differences that are stated
+            plainly enough to lift. Vague superlatives ("the best way to...")
+            are unquotable and are what most app sites are made of.
+
+            Every claim here is true of the shipping app. If one stops being
+            true, delete it — a page that overstates is worse than a page that
+            says less.
+        -->
+        <section aria-labelledby="different">
+            <h2 id="different">How Oboli differs from other screen time apps</h2>
+            <ul class="claims">
+                <li>
+                    <h3>It's a chance, not a wall</h3>
+                    <p>
+                        Most blockers either shut an app outright or count your
+                        minutes. Oboli gives you a real 50/50 — so the app is
+                        never forbidden, just never automatic.
+                    </p>
+                </li>
+                <li>
+                    <h3>A lost toss can't be undone</h3>
+                    <p>
+                        There's no "15 more minutes", no snooze and nothing to
+                        pay. A lock you can talk your way out of isn't a lock.
+                    </p>
+                </li>
+                <li>
+                    <h3>It limits the way in, not your time inside</h3>
+                    <p>
+                        Once you're in, Oboli never interrupts you or closes
+                        the app on you. It decides whether you get in, not how
+                        long you stay.
+                    </p>
+                </li>
+                <li>
+                    <h3>It can't collect your data</h3>
+                    <p>
+                        No account, no server, no analytics, no third-party SDK
+                        — and Apple's Screen Time framework never reveals which
+                        apps you picked, so even we can't know them.
+                    </p>
+                </li>
+                <li>
+                    <h3>Paid once, not monthly</h3>
+                    <p>
+                        One app is free forever. The upgrade is a single
+                        purchase, and nothing renews.
+                    </p>
+                </li>
+                <li>
+                    <h3>The reward points away from your phone</h3>
+                    <p>
+                        Six coins are unlocked by time spent <em>away</em> from
+                        your apps — so the thing you're collecting is the thing
+                        you came for.
+                    </p>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="wrap">
+        <section aria-labelledby="features">
+            <h2 id="features">What you get</h2>
+            <!--
+                The six coins, rendered from the app's own SceneKit geometry and
+                lighting (CoinStill, 2026-12-14) — the 3D coins you throw, not
+                the flat faces of the in-app collection, so they match the hero
+                coin above. They rise in one after another as the section
+                arrives (reveal.js).
+            -->
+            <ul class="coin-row" aria-label="The six coins">
+                <li>
+                    <img src="/assets/coins/basic.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Basic</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/bronze.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Bronze</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/silver.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Silver</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/gold.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Gold</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/diamond.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Diamond</span>
+                </li>
+                <li>
+                    <img src="/assets/coins/cosmic.png?v=1" width="180" height="180" alt="" loading="lazy" decoding="async">
+                    <span>Cosmic</span>
+                </li>
+            </ul>
+            <div class="cards">
+                <article class="card">
+                    <h3>Six coins to earn</h3>
+                    <p>
+                        Basic, Bronze, Silver, Gold, Diamond and Cosmic. Each is
+                        unlocked by time spent away from your apps, and each has
+                        its own win animation.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>No account, ever</h3>
+                    <p>
+                        No sign-up, no server, no analytics, no tracking. The
+                        app has no networking code of its own at all.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Paid once, if at all</h3>
+                    <p>
+                        The free version guards one app. Premium guards as many
+                        as you like and adds the two rarest coins. Not a
+                        subscription — nothing renews.
+                    </p>
+                </article>
+            </div>
+            <!--
+                The three features that have something to show, as rows with the
+                real thing beside the text (2026-12-14) rather than as cards.
+                Rendered from the app's own views with sample data —
+                RecapCard (.screen layout), StreakBand and the widget's
+                SmallView / MediumView — and flattened onto the page colour.
+                The sample apps are named because the app shows the names the
+                user typed; nothing here is anyone's real data.
+            -->
+            <div class="showcases">
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>A streak worth keeping</h3>
+                        <!--
+                            Not "active days". The app deliberately does not count
+                            days you opened it — rewarding that in an app whose
+                            point is that you open things less is the inversion it
+                            was built to avoid. A day counts for keeping the shield
+                            on and sitting out the locks you lose, which is the
+                            line the app itself uses.
+                        -->
+                        <p>
+                            A day counts when an app is protected and you don't walk
+                            out of a lock. Do walk out, and it costs you the one slip
+                            your streak forgives.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <img class="shot-streak" src="/assets/shots/streak-en.jpg?v=1" width="1062" height="391" alt="The streak card: a 42-day streak, every day of this week kept, and one slip still forgiven." loading="lazy" decoding="async">
+                    </div>
+                </article>
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>Statistics and recaps</h3>
+                        <p>
+                            Time protected, locks kept and broken, wins and losses —
+                            plus a weekly and a yearly card you can share.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <img class="shot-recap" src="/assets/shots/recap-en.jpg?v=1" width="840" height="1493" alt="A weekly recap card: 9 h 25 min locked away, 31 flips, 14 locks kept, a 42-day streak, flipped with the Gold coin." loading="lazy" decoding="async">
+                    </div>
+                </article>
+                <article class="showcase">
+                    <div class="showcase-text">
+                        <h3>A home screen widget</h3>
+                        <p>
+                            Your apps and their running lock countdowns, without
+                            opening Oboli. Small, medium and a Lock Screen size.
+                        </p>
+                    </div>
+                    <div class="showcase-art">
+                        <div class="widget-stack">
+                            <img class="shot-widget-medium" src="/assets/shots/widget-medium-en.jpg?v=2" width="1092" height="510" alt="The medium widget listing three apps: one locked with a countdown, one waiting for a flip, one open with time left." loading="lazy" decoding="async">
+                            <img class="shot-widget-small" src="/assets/shots/widget-small-en.jpg?v=1" width="510" height="510" alt="The small widget: one app's lock counting down until the next toss." loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+
+    <div class="wrap">
+        <section aria-labelledby="privacy-teaser">
+            <h2 id="privacy-teaser">It can't collect your data</h2>
+            <p class="lede">
+                That isn't a promise, it's the way it's built: there is no
+                server to send anything to and no networking code outside
+                Apple's own purchase system. Apple's Screen Time framework
+                doesn't even tell Oboli which apps you chose — which is why
+                you name them yourself.
+            </p>
+            <div class="actions">
+                <a class="btn btn-secondary" href="/privacy.html">Read the privacy policy</a>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<div class="wrap">
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <a href="/help.html">Help</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/legal-notice.html">Legal notice</a>
+            <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+        </nav>
+        <p>Oboli is an iPhone app. It collects no data.</p>
+    </footer>
+</div>
+
+</body>
+</html>

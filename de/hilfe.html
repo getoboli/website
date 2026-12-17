@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe — Oboli</title>
+<meta name="description" content="So funktioniert Oboli: was beim Gewinnen passiert, was beim Verlieren, warum manche Apps von selbst wieder aufgehen, was zu prüfen ist, wenn eine App ohne Wurf aufgeht, und was iOS der App nicht erlaubt.">
+
+<link rel="canonical" href="https://getoboli.app/de/hilfe.html">
+<link rel="alternate" hreflang="de" href="https://getoboli.app/de/hilfe.html">
+<link rel="alternate" hreflang="en" href="https://getoboli.app/help.html">
+<link rel="alternate" hreflang="x-default" href="https://getoboli.app/help.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hilfe — Oboli">
+<meta property="og:description" content="So funktioniert Oboli, Frage für Frage.">
+<meta property="og:url" content="https://getoboli.app/de/hilfe.html">
+<meta property="og:image" content="https://getoboli.app/assets/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oboli – Überlass es dem Zufall.">
+<meta property="og:site_name" content="Oboli">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<script src="/assets/reveal.js?v=14" defer></script>
+<script src="/assets/search.js?v=5" defer></script>
+
+<!--
+    FAQPage-Auszeichnung. Jede Antwort hier ist derselbe Text wie auf der
+    sichtbaren Seite — wird eine geändert, muss die andere mit. Auszeichnung,
+    die der Seite widerspricht, ist weniger wert als gar keine, weil sie
+    abgestraft werden kann.
+
+    Die eine erlaubte Abweichung ist die Antwort zur Datenerhebung, wo die
+    Seite einen Schlusssatz mit Link auf die Datenschutzerklärung anhängt. Die
+    Seite darf mehr sagen als die Auszeichnung; die Auszeichnung nie mehr als
+    die Seite.
+
+    Der deutsche Text ist keine frische Übersetzung, wo er es nicht sein muss:
+    Was in der App steht, ist hier wörtlich aus Localizable.xcstrings
+    übernommen und damit schon abgenommen. Das gilt besonders für die von
+    Apple vorgegebenen Beschriftungen in Kurzbefehle — „Alle Kurzbefehle",
+    „Automation", „Geschlossen" — die aus der Anleitung in der App
+    stammen und nicht aus dem Englischen übersetzt werden dürfen.
+-->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "de",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Was macht Oboli genau?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Du wählst die Apps, die du lieber nicht gedankenlos öffnen willst. Tippst du eine davon an, erscheint statt der App ein Oboli-Bildschirm, und sein Knopf „Münze werfen“ bringt dich zum Wurf. Du wählst Kopf oder Zahl, dann wird die Münze geworfen. Es ist jedes Mal eine echte 50:50-Chance. Triffst du richtig, bist du drin. Triffst du falsch, bleibt die App so lange zu, wie du es eingestellt hast."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Wie richte ich Oboli ein?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli führt dich beim ersten Öffnen hindurch. Du wählst die Apps, die du lieber nicht gedankenlos öffnen willst — iOS fragt dich dabei einmal nach der Erlaubnis für die Bildschirmzeit — dann wählst du, wie lange ein verlorener Wurf sie schließen soll, und gibst jeder App einen Namen. Der letzte Schritt ist eine optionale Automation in Kurzbefehle für strengeren Schutz, und du kannst ihn überspringen. Sie wird dir danach in der Übersicht erneut angeboten, und die ganze Einführung ebenso: „Einrichtung erneut ausführen“ steht unten auf dem Bildschirm."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Brauche ich eine Automation in Kurzbefehle?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. Ohne macht Oboli alles: Tipp eine geschützte App an, tipp auf dem Bildschirm davor auf „Münze werfen“, und der Wurf kommt. Die Automation macht es strenger. Richte pro App eine ein, die ausgeführt wird, wenn die App „Geschlossen“ ist, und die App ist wieder gesperrt, sobald du sie verlässt — statt nach einem Gewinn bis zu 15 Minuten offen zu bleiben. Kommst du innerhalb von 2 Minuten zurück, bietet dir der Bildschirm „Weiter“ statt eines Wurfs an, ein kurzer Blick auf eine Nachricht kostet also nichts. Die Übersicht hat eine Anleitung dafür."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Was passiert, wenn ich gewinne?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Die App öffnet sich — und in den nächsten 2 Minuten kannst du ohne Wurf zu ihr zurück. Das ist der Countdown, den du in Oboli neben einer App siehst, wo sonst ihr Werfen-Knopf ist. Mit der optionalen Automation ist die App sofort wieder gesperrt, wenn du sie verlässt. Kommst du innerhalb von 2 Minuten zurück, bietet dir der Oboli-Bildschirm stattdessen „Weiter“ an — ein Tipp, kein Wurf. Oboli entscheidet, ob du hineinkommst. Nie, wie lange du bleibst — das ist deine Sache."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Warum bringt Oboli mich nach einem Gewinn in manche Apps hinein und in andere nicht?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli kann die Apps wieder öffnen, die es dem Namen nach kennt — die, die es dir beim Benennen deiner Apps als fertige Vorschläge anbietet, etwa Instagram, WhatsApp oder YouTube. Gewinnst du einen Wurf für eine davon, landest du direkt in der App. Bei allem anderen, dem du einen eigenen Namen gegeben hast, gehört der letzte Schritt dir. Oboli sagt dir, die App „ist entsperrt — du kannst jetzt hinein“, und du wechselst selbst hinüber, vom Home-Bildschirm aus oder mit einem Wisch an der unteren Kante. iOS bietet keinen allgemeinen Weg, eine andere App zu öffnen; Oboli kann also nur die wieder öffnen, die es von Haus aus kennt. Sonst unterscheidet sie nichts: Der Wurf, die Sperre, die Statistiken und die Serie sind in beiden Fällen gleich. Es lohnt sich, deine App aus der Liste zu wählen, statt ihren Namen zu tippen, wenn sie überhaupt darin steht."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Kann eine Sperre zurückkommen, während ich die App noch benutze?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. In der App zu bleiben ist eine andere Sache und hängt gar nicht an dieser kurzen Uhr: Eine Sperre kehrt nie zurück, solange du eine App noch benutzt. Benutze sie weiter, und Oboli schiebt die Sperre weiter hinaus — und iOS lässt diese ohnehin nicht innerhalb von 15 Minuten zurückkehren, was Apples Regel ist und nicht die von Oboli."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Was passiert, wenn ich verliere?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Die App schließt sich und bleibt für die Zeit gesperrt, die du gewählt hast. Antippen öffnet sie nun nicht: Du bekommst einen Oboli-Bildschirm mit „Pech gehabt“, der Seite, auf der die Münze gelandet ist, und der Zeit, zu der du es erneut versuchen kannst. Durch diesen Bildschirm führt kein Weg — kein zweiter Wurf, nichts zu bezahlen, kein Knopf, der ihn rückgängig macht. Eine Sperre, aus der du dich herausreden kannst, ist keine Sperre."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Gibt es einen Weg aus einer Sperre?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es gibt einen Ausweg, und er kostet etwas. Wähle die App unter „Apps auswählen“ ab, dann verliert sie ihren Schutz und die Sperre geht mit. Oboli zählt das als Abbruch einer Sperre: Es verbraucht deinen einen Joker, und wenn du den schon gebraucht hast, endet die Serie. Mehrere auf einmal sind trotzdem nur ein Joker. Drei gesperrte Apps abzuwählen ist eine Entscheidung, einmal bestätigt, und verbraucht den Joker deshalb einmal statt dreimal — in deinen Statistiken stehen weiterhin drei früh beendete Sperren, denn das waren es. Oboli selbst ist nie gesperrt, du kannst also jederzeit dorthin zurückkehren und den Countdown ansehen."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Kann ich ändern, wie lange eine Sperre dauert, oder welche Apps geschützt sind?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Beides, wann immer du willst, in der Übersicht. „Sperrdauer“ reicht von 5 Minuten bis 4 Stunden und steht anfangs auf 15 Minuten. Sie gilt für die nächste Sperre und nicht für eine laufende — sie zu verlängern erwischt dich also nie im Nachhinein, und sie zu verkürzen ist kein Ausweg aus einer Sperre, die du gerade absitzt. Unter „Apps auswählen“ kommen und gehen die Apps. Nimmst du eine heraus, während sie gesperrt ist, ist das der oben beschriebene Ausweg, mit denselben Kosten für deine Serie."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Wie schalte ich die anderen Münzen frei?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es gibt sechs: Basic, Bronze, Silver, Gold, Diamond und Cosmic. Basic gehört dir von Anfang an, und Bronze kommt mit deinem ersten Wurf, gewonnen oder verloren. Die vier darüber verdienst du dir mit der Zeit, die deine Apps gesperrt verbringen — Silver bei 2 Stunden, Gold bei 12, Diamond bei 30 und Cosmic bei 60. Eine einzelne Sperre zählt dafür höchstens eine Stunde, so lange sie auch tatsächlich gelaufen ist. Die Leiter geht man also in Tagen des Draußenbleibens hinauf und nicht an einem langen Wochenende. Diamond und Cosmic sind die zwei Premium-Münzen."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Was ist die Serie, und warum ist meine zu Ende?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ein Tag zählt, wenn mindestens eine App geschützt ist und du keine Sperre abbrichst. Bewusst nicht die Tage, an denen du die App benutzt hast: Eine App, deren Sinn darin besteht, dass du weniger öffnest, sollte dich nicht bitten, täglich wiederzukommen. Eine abgebrochene Sperre wird alle 30 Tage verziehen — eine zweite innerhalb dieses Zeitraums beendet die Serie. Eine App ungeschützt zu lassen, für die gerade keine Sperre läuft, ist überhaupt kein Aussetzer. Das ist ein Sinneswandel und keine Sperre, die du nicht abgesessen hast. Die Bildschirmzeit auszuschalten oder gar keine App zu schützen, pausiert die Serie, statt sie zu beenden. Schütze innerhalb von 48 Stunden wieder eine App, und sie läuft weiter, wo sie war — zu wechseln, welche App du schützt, kostet dich also nichts."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Gibt es ein Widget?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Drei sogar: ein kleines und ein mittleres für den Home-Bildschirm und ein rechteckiges für den Sperrbildschirm. Sie führen deine Apps mit ihren ablaufenden Sperren auf, du siehst also, wo du stehst, ohne Oboli zu öffnen. Das mittlere stellt neben jede App, die für einen Wurf bereit ist, einen Werfen-Knopf."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Warum kennt Oboli die Namen meiner Apps nicht?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iOS verrät Oboli nie, welche App du gewählt hast. Es übergibt stattdessen einen versiegelten Platzhalter — Oboli kann das Symbol der App zeichnen, ihren Namen aber nicht lesen. Genau deshalb ordnest du deine Apps selbst zu."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Warum braucht das Sperren beim Verlassen eine Automation?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iOS sagt Oboli nicht, wann du eine App verlässt. Kurzbefehle kann es bemerken — sein Auslöser „App“ greift, wenn eine App „Geschlossen“ ist — und genau das ist die eine Aufgabe der optionalen Automation. Ohne sie bleibt eine gewonnene App offen, bis iOS Oboli erlaubt, sie wieder zu schließen, frühestens nach 15 Minuten."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Warum muss ich die Automation selbst anlegen?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli kann die Automation in Kurzbefehle nicht für dich anlegen. iOS ermöglicht dies nicht, es ist also eine Einrichtung pro App, von Hand — deshalb führt dich die Übersicht Schritt für Schritt hindurch, statt einen Knopf anzubieten, der es erledigt."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Ich bin nach einem Gewinn in eine App zurück und war ohne Wurf drin.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ohne die Automation ist das so vorgesehen. Ein Gewinn hebt die Blockade auf, und iOS lässt Oboli keine neue früher als nach 15 Minuten setzen — das ist das Minimum, das das System erlaubt, und keine Einstellung, die Oboli gewählt hätte. Bis dahin öffnet sich die App, wie auch immer du hinkommst, und solange du sie weiter benutzt, bleibt die Blockade weg. Danach kehrt sie von selbst zurück. Soll sie zurück sein, sobald du gehst, ist genau dafür die optionale Automation da. Auf „Geschlossen“ gestellt, sperrt sie die App, wenn du sie verlässt. Kommst du innerhalb von 2 Minuten zurück, zeigt der Bildschirm „Weiter“ — ein Tipp, kein Wurf — und danach ist es wieder ein Wurf. So oder so entscheidet Oboli über den Weg hinein, nie darüber, wie lange du bleibst."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Ich öffne eine geschützte App und bin direkt drin.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Wenn du für diese App in den letzten 15 Minuten einen Wurf gewonnen oder sie seitdem benutzt hast, ist das so vorgesehen — die Blockade kann noch nicht zurück sein. Die optionale Automation schließt diese Lücke. Hast du die Automation und bist trotzdem direkt drin, prüfe in Kurzbefehle unter „Alle Kurzbefehle“, ob die App überhaupt eine hat, ob ihr Auslöser auf „Geschlossen“ steht und ob die Aktion „Beim Schließen sperren“ darin dieselbe App nennt. Eine Automation deckt genau eine App ab. Ebenfalls einen Blick wert: ob die App unter „Apps auswählen“ noch angehakt ist und ob Oboli noch Zugriff auf die Bildschirmzeit hat — wenn nicht, sagt es das oben in der Übersicht."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Ich habe eine App gelöscht, die Oboli geschützt hat.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es geht nichts kaputt, und jede Sperre, unter der sie stand, spielt in dem Moment keine Rolle mehr, in dem die App weg ist. Sie kann aber weiterhin in Oboli und in der App-Auswahl auftauchen, denn was iOS an Oboli übergibt, ist ein versiegelter Platzhalter und nicht die App selbst — und der Platzhalter überlebt die App, für die er stand. Wähle sie unter „Apps auswählen“ ab, um sie loszuwerden. War sie beim Löschen gesperrt, ist das Abwählen trotzdem ein Abbruch einer Sperre — warte also lieber ab, bis die Sperre abgelaufen ist, wenn du den einen Joker deiner Serie nicht für eine App ausgeben willst, die du gar nicht mehr hast."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Oboli sagt, sein Zugriff auf die Bildschirmzeit sei ausgeschaltet.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Das passiert, wenn die Erlaubnis in den iOS-Einstellungen entzogen wird oder wenn die Bildschirmzeit selbst ausgeschaltet wird. Oboli kann nichts schützen, bis du es wieder erlaubst, und sagt das oben in der Übersicht, mit einem Knopf, der darum bittet. In der Zwischenzeit geht nichts verloren: Deine Apps, ihre Namen, deine Münzen, deine Statistiken und deine Serie sind alle noch da. Die Serie ist pausiert und nicht beendet — erlaube den Zugriff innerhalb von 48 Stunden wieder, und sie läuft weiter, wo sie war."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Ich habe Premium bezahlt, und die App sagt, ich hätte es nicht.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tippe unten in der Übersicht auf „Käufe wiederherstellen“ — das ist bewusst erreichbar, ohne noch einmal durch das Angebot zu gehen. Prüfe, ob das iPhone mit demselben Apple-Account angemeldet ist, mit dem du gekauft hast. Apple verwahrt den Kauf, nicht wir. Es gibt hier kein Konto, in dem wir dich nachschlagen könnten — auch deshalb braucht ein neues iPhone eine Wiederherstellung und keine Anmeldung."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Erhebt Oboli Daten?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. Oboli sendet keine Daten an uns oder an sonst jemanden. Es gibt kein Konto, keinen Server, keine Analyse und kein SDK von Dritten. Der einzige Teil der App, der überhaupt das Netzwerk benutzt, ist Apples In-App-Kaufsystem, und das spricht mit Apple und nicht mit uns. Alles, was die App aufzeichnet, bleibt auf deinem Gerät und wird gelöscht, wenn du die App löschst."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Ist Oboli ein Abo?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nein. Die kostenlose Version schützt eine App. Premium schützt so viele Apps, wie du willst, und bringt die zwei seltensten Münzen mit, Diamond und Cosmic. Es wird einmal bezahlt, und es verlängert sich nichts."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Was passiert, wenn ich Oboli lösche?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Alles, was es aufbewahrt hat, geht mit: die Namen deiner Apps, jede laufende Sperre, deine Münzen, deine Statistiken und deine Serie. Es gibt kein Konto und keine Kopie auf unserer Seite, nichts davon kann dir also zurückgegeben werden. Wähle deine Apps vorher unter „Apps auswählen“ ab. Das gibt sie auf der Stelle frei, kostet einen Fingertipp und lässt keine Frage offen. Dein Kauf ist das Einzige, was überlebt, denn den verwahrt Apple: Installiere Oboli erneut, und „Käufe wiederherstellen“ holt Premium zurück."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Auf welchen iPhones läuft Oboli?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli braucht ein iPhone mit iOS 26.5 oder neuer. Es ist eine iPhone-App: Für iPad, Mac und Apple Vision Pro ist sie nicht gebaut."
+            }
+        }
+    ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="wrap">
+    <header class="site-header">
+        <a class="brand" href="/de/">
+            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true" style="color: var(--bronze)">
+                <circle cx="50" cy="50" r="48"/>
+                <path d="M50 26 L50 74"/>
+                <path d="M50 26 A24 24 0 0 1 55.81 73.29"/>
+                <path d="M44.19 26.71 A24 24 0 0 0 50 74"/>
+            </svg>
+            Oboli
+        </a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+            <a href="/de/hilfe.html" aria-current="page">Hilfe</a>
+            <a href="/de/datenschutz.html">Datenschutz</a>
+            <a class="lang-switch" href="/help.html" hreflang="en" lang="en">English</a>
+        </nav>
+    </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+<article class="prose">
+    <section>
+        <span class="eyebrow">Hilfe &amp; Support</span>
+        <h1>So funktioniert Oboli</h1>
+        <p class="lede">
+            Such, oder tipp die Frage an, mit der du gekommen bist — jede
+            Antwort steht für sich.
+        </p>
+
+        <!--
+            Wird mit `hidden` ausgeliefert; `search.js` ist das, was es
+            sichtbar macht. Ohne JavaScript bekommt niemand ein Feld zu sehen,
+            das nicht suchen kann, und die Seite ist genau das, was sie vorher
+            war. Siehe den Kommentar am Anfang jener Datei.
+        -->
+        <form class="search" id="help-search" role="search" hidden>
+            <label class="visually-hidden" for="help-search-field">Die Hilfe-Seite durchsuchen</label>
+            <input class="search-field" id="help-search-field" type="search"
+                   placeholder="Suchen: Sperre, Serie, Münze, Kauf…"
+                   autocomplete="off" autocapitalize="none" spellcheck="false">
+            <p class="search-status" id="help-search-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!--
+            Eine Sprungliste statt einer Wand aus vierundzwanzig Fragen. Diese
+            Seite ist die Support-URL im App Store, die meisten kommen also mit
+            genau einer Sache her, die schiefgegangen ist — die sechs Gruppen
+            sind dazu da, sie an den anderen dreiundzwanzig vorbeizubringen.
+            Sie bleibt während einer Suche sichtbar, und einem ihrer Links zu
+            folgen löscht die Suche, damit der Link immer irgendwo landet.
+        -->
+        <nav class="toc" aria-label="Auf dieser Seite">
+            <h2>Auf dieser Seite</h2>
+            <ul>
+                <li><a href="#grundlagen">Die Grundlagen</a></li>
+                <li><a href="#gewinnen">Gewinnen und verlieren</a></li>
+                <li><a href="#fortschritt">Münzen, Serien und Widgets</a></li>
+                <li><a href="#grenzen">Was iOS Oboli nicht erlaubt</a></li>
+                <li><a href="#probleme">Wenn etwas nicht funktioniert</a></li>
+                <li><a href="#ueber">Datenschutz, Preis und Geräte</a></li>
+            </ul>
+        </nav>
+
+        <div class="faq-group" id="grundlagen">
+            <h2>Die Grundlagen</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Was macht Oboli genau?</summary>
+                    <div>
+                        <p>Du wählst die Apps, die du lieber nicht gedankenlos öffnen willst. Tippst du eine davon an, erscheint statt der App ein Oboli-Bildschirm, und sein Knopf „Münze werfen“ bringt dich zum Wurf.</p>
+                        <p>Du wählst Kopf oder Zahl, dann wird die Münze geworfen. Es ist jedes Mal eine echte 50:50-Chance. Triffst du richtig, bist du drin. Triffst du falsch, bleibt die App so lange zu, wie du es eingestellt hast.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Wie richte ich Oboli ein?</summary>
+                    <div>
+                        <p>Oboli führt dich beim ersten Öffnen hindurch. Du wählst die Apps, die du lieber nicht gedankenlos öffnen willst — iOS fragt dich dabei einmal nach der Erlaubnis für die Bildschirmzeit — dann wählst du, wie lange ein verlorener Wurf sie schließen soll, und gibst jeder App einen Namen.</p>
+                        <p>Der letzte Schritt ist eine optionale Automation in Kurzbefehle für strengeren Schutz, und du kannst ihn überspringen. Sie wird dir danach in der Übersicht erneut angeboten, und die ganze Einführung ebenso: „Einrichtung erneut ausführen“ steht unten auf dem Bildschirm.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Brauche ich eine Automation in Kurzbefehle?</summary>
+                    <div>
+                        <p>Nein. Ohne macht Oboli alles: Tipp eine geschützte App an, tipp auf dem Bildschirm davor auf „Münze werfen“, und der Wurf kommt.</p>
+                        <p>Die Automation macht es strenger. Richte pro App eine ein, die ausgeführt wird, wenn die App „Geschlossen“ ist, und die App ist wieder gesperrt, sobald du sie verlässt — statt nach einem Gewinn bis zu 15 Minuten offen zu bleiben. Kommst du innerhalb von 2 Minuten zurück, bietet dir der Bildschirm „Weiter“ statt eines Wurfs an, ein kurzer Blick auf eine Nachricht kostet also nichts. Die Übersicht hat eine Anleitung dafür.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="gewinnen">
+            <h2>Gewinnen und verlieren</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Was passiert, wenn ich gewinne?</summary>
+                    <div>
+                        <p>Die App öffnet sich — und in den nächsten 2 Minuten kannst du ohne Wurf zu ihr zurück. Das ist der Countdown, den du in Oboli neben einer App siehst, wo sonst ihr Werfen-Knopf ist.</p>
+                        <p>Mit der optionalen Automation ist die App sofort wieder gesperrt, wenn du sie verlässt. Kommst du innerhalb von 2 Minuten zurück, bietet dir der Oboli-Bildschirm stattdessen „Weiter“ an — ein Tipp, kein Wurf.</p>
+                        <p>Oboli entscheidet, ob du hineinkommst. Nie, wie lange du bleibst — das ist deine Sache.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Warum bringt Oboli mich nach einem Gewinn in manche Apps hinein und in andere nicht?</summary>
+                    <div>
+                        <!--
+                            Am 2026-11-26 gegen `AppReturnLinks` geprüft, und
+                            die Unterscheidung ist nicht „aus der Liste
+                            gewählt" gegen „unter Anderes… selbst getippt":
+                            `url(forAppNamed:)` vergleicht den gespeicherten
+                            Namen ohne Rücksicht auf Groß-/Kleinschreibung und
+                            Leerzeichen, wer also „instagram" tippt, wird
+                            genauso zurückgegeben. Der Vorschlag ist der
+                            zuverlässige Weg, nicht der entscheidende.
+
+                            Die Liste selbst wird hier bewusst nicht
+                            veröffentlicht — sie sind achtzehn Einträge im
+                            Code und wären beim ersten weiteren veraltet. Nur
+                            Beispiele.
+
+                            Der zitierte Satz ist der der App selbst, aus
+                            `RootView.notice`.
+                        -->
+                        <p>Oboli kann die Apps wieder öffnen, die es dem Namen nach kennt — die, die es dir beim Benennen deiner Apps als fertige Vorschläge anbietet, etwa Instagram, WhatsApp oder YouTube. Gewinnst du einen Wurf für eine davon, landest du direkt in der App.</p>
+                        <p>Bei allem anderen, dem du einen eigenen Namen gegeben hast, gehört der letzte Schritt dir. Oboli sagt dir, die App „ist entsperrt — du kannst jetzt hinein“, und du wechselst selbst hinüber, vom Home-Bildschirm aus oder mit einem Wisch an der unteren Kante. iOS bietet keinen allgemeinen Weg, eine andere App zu öffnen; Oboli kann also nur die wieder öffnen, die es von Haus aus kennt.</p>
+                        <p>Sonst unterscheidet sie nichts: Der Wurf, die Sperre, die Statistiken und die Serie sind in beiden Fällen gleich. Es lohnt sich, deine App aus der Liste zu wählen, statt ihren Namen zu tippen, wenn sie überhaupt darin steht.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Kann eine Sperre zurückkommen, während ich die App noch benutze?</summary>
+                    <div>
+                        <p>Nein. In der App zu bleiben ist eine andere Sache und hängt gar nicht an dieser kurzen Uhr: Eine Sperre kehrt nie zurück, solange du eine App noch benutzt. Benutze sie weiter, und Oboli schiebt die Sperre weiter hinaus — und iOS lässt diese ohnehin nicht innerhalb von 15 Minuten zurückkehren, was Apples Regel ist und nicht die von Oboli.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Was passiert, wenn ich verliere?</summary>
+                    <div>
+                        <p>Die App schließt sich und bleibt für die Zeit gesperrt, die du gewählt hast. Antippen öffnet sie nun nicht: Du bekommst einen Oboli-Bildschirm mit „Pech gehabt“, der Seite, auf der die Münze gelandet ist, und der Zeit, zu der du es erneut versuchen kannst.</p>
+                        <p>Durch diesen Bildschirm führt kein Weg — kein zweiter Wurf, nichts zu bezahlen, kein Knopf, der ihn rückgängig macht. Eine Sperre, aus der du dich herausreden kannst, ist keine Sperre.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Gibt es einen Weg aus einer Sperre?</summary>
+                    <div>
+                        <p>Es gibt einen Ausweg, und er kostet etwas. Wähle die App unter „Apps auswählen“ ab, dann verliert sie ihren Schutz und die Sperre geht mit. Oboli zählt das als Abbruch einer Sperre: Es verbraucht deinen einen Joker, und wenn du den schon gebraucht hast, endet die Serie.</p>
+                        <!--
+                            Bis zum 2026-11-22 stand hier das Gegenteil, und es
+                            stimmte, als es geschrieben wurde: Ein Stapel
+                            zählte einen Abbruch pro App, und `Recap.streakRun`
+                            beendet eine Serie an jedem Tag mit mehr als einem.
+                            Das zu messen ist das, was die Regel geändert hat —
+                            die App zählt jetzt einen Joker pro *Entscheidung*
+                            (`LockDay.slips`).
+                        -->
+                        <p>Mehrere auf einmal sind trotzdem nur ein Joker. Drei gesperrte Apps abzuwählen ist eine Entscheidung, einmal bestätigt, und verbraucht den Joker deshalb einmal statt dreimal — in deinen Statistiken stehen weiterhin drei früh beendete Sperren, denn das waren es.</p>
+                        <p>Oboli selbst ist nie gesperrt, du kannst also jederzeit dorthin zurückkehren und den Countdown ansehen.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Kann ich ändern, wie lange eine Sperre dauert, oder welche Apps geschützt sind?</summary>
+                    <div>
+                        <p>Beides, wann immer du willst, in der Übersicht. „Sperrdauer“ reicht von 5 Minuten bis 4 Stunden und steht anfangs auf 15 Minuten. Sie gilt für die nächste Sperre und nicht für eine laufende — sie zu verlängern erwischt dich also nie im Nachhinein, und sie zu verkürzen ist kein Ausweg aus einer Sperre, die du gerade absitzt.</p>
+                        <p>Unter „Apps auswählen“ kommen und gehen die Apps. Nimmst du eine heraus, während sie gesperrt ist, ist das der oben beschriebene Ausweg, mit denselben Kosten für deine Serie.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="fortschritt">
+            <h2>Münzen, Serien und Widgets</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Wie schalte ich die anderen Münzen frei?</summary>
+                    <div>
+                        <!--
+                            Die vier Stundenwerte sind die Schwellen aus
+                            `CoinCollection.all`, vom Entwickler am 2026-11-22
+                            bestätigt. Sie stehen auf dieser Bestätigung hin
+                            hier — werden sie jemals neu kalibriert, müssen
+                            diese Seite, die englische und die Konstanten-
+                            Tabelle in website/README.md mitziehen.
+                        -->
+                        <p>Es gibt sechs: Basic, Bronze, Silver, Gold, Diamond und Cosmic. Basic gehört dir von Anfang an, und Bronze kommt mit deinem ersten Wurf, gewonnen oder verloren. Die vier darüber verdienst du dir mit der Zeit, die deine Apps gesperrt verbringen — Silver bei 2 Stunden, Gold bei 12, Diamond bei 30 und Cosmic bei 60.</p>
+                        <p>Eine einzelne Sperre zählt dafür höchstens eine Stunde, so lange sie auch tatsächlich gelaufen ist. Die Leiter geht man also in Tagen des Draußenbleibens hinauf und nicht an einem langen Wochenende. Diamond und Cosmic sind die zwei Premium-Münzen.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Was ist die Serie, und warum ist meine zu Ende?</summary>
+                    <div>
+                        <!--
+                            Der erste Satz und der ganze dritte Absatz sind die
+                            der App, Wort für Wort aus Localizable.xcstrings —
+                            es sind die Sätze, mit denen sich das Serien-Band
+                            schon selbst erklärt, und sie sind abgenommen.
+                            Nicht neu formulieren.
+                        -->
+                        <p>Ein Tag zählt, wenn mindestens eine App geschützt ist und du keine Sperre abbrichst. Bewusst nicht die Tage, an denen du die App benutzt hast: Eine App, deren Sinn darin besteht, dass du weniger öffnest, sollte dich nicht bitten, täglich wiederzukommen.</p>
+                        <p>Eine abgebrochene Sperre wird alle 30 Tage verziehen — eine zweite innerhalb dieses Zeitraums beendet die Serie. Eine App ungeschützt zu lassen, für die gerade keine Sperre läuft, ist überhaupt kein Aussetzer. Das ist ein Sinneswandel und keine Sperre, die du nicht abgesessen hast.</p>
+                        <p>Die Bildschirmzeit auszuschalten oder gar keine App zu schützen, pausiert die Serie, statt sie zu beenden. Schütze innerhalb von 48 Stunden wieder eine App, und sie läuft weiter, wo sie war — zu wechseln, welche App du schützt, kostet dich also nichts.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Gibt es ein Widget?</summary>
+                    <div>
+                        <p>Drei sogar: ein kleines und ein mittleres für den Home-Bildschirm und ein rechteckiges für den Sperrbildschirm. Sie führen deine Apps mit ihren ablaufenden Sperren auf, du siehst also, wo du stehst, ohne Oboli zu öffnen. Das mittlere stellt neben jede App, die für einen Wurf bereit ist, einen Werfen-Knopf.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="grenzen">
+            <h2>Was iOS Oboli nicht erlaubt</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Warum kennt Oboli die Namen meiner Apps nicht?</summary>
+                    <div>
+                        <p>iOS verrät Oboli nie, welche App du gewählt hast. Es übergibt stattdessen einen versiegelten Platzhalter — Oboli kann das Symbol der App zeichnen, ihren Namen aber nicht lesen. Genau deshalb ordnest du deine Apps selbst zu.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Warum braucht das Sperren beim Verlassen eine Automation?</summary>
+                    <div>
+                        <!--
+                            Bis iOS 26.5 fragte diese Frage, warum der
+                            Bildschirm nicht zum Wurf führt: Sein einziger
+                            Knopf war zum Schließen. Seitdem öffnet er Oboli
+                            (`ShieldActionResponse.openParentalControlsApp`),
+                            diese Grenze gibt es also nicht mehr. Übrig ist,
+                            dass iOS nichts sagt, wenn eine App verlassen wird.
+                        -->
+                        <p>iOS sagt Oboli nicht, wann du eine App verlässt. Kurzbefehle kann es bemerken — sein Auslöser „App“ greift, wenn eine App „Geschlossen“ ist — und genau das ist die eine Aufgabe der optionalen Automation. Ohne sie bleibt eine gewonnene App offen, bis iOS Oboli erlaubt, sie wieder zu schließen, frühestens nach 15 Minuten.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Warum muss ich die Automation selbst anlegen?</summary>
+                    <div>
+                        <p>Oboli kann die Automation in Kurzbefehle nicht für dich anlegen. iOS ermöglicht dies nicht, es ist also eine Einrichtung pro App, von Hand — deshalb führt dich die Übersicht Schritt für Schritt hindurch, statt einen Knopf anzubieten, der es erledigt.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Ich bin nach einem Gewinn in eine App zurück und war ohne Wurf drin.</summary>
+                    <div>
+                        <!--
+                            Für das iOS-27-Design neu geschrieben. Die Zahlen
+                            sind `gracePeriodSeconds` (15 Minuten, das Minimum
+                            des Frameworks) und `quickReturnSeconds`
+                            (2 Minuten). Die alte Antwort erklärte eine Lücke,
+                            die die optionale Automation „Beim Schließen
+                            sperren" jetzt schließt, für alle, die das wollen.
+                        -->
+                        <p>Ohne die Automation ist das so vorgesehen. Ein Gewinn hebt die Blockade auf, und iOS lässt Oboli keine neue früher als nach 15 Minuten setzen — das ist das Minimum, das das System erlaubt, und keine Einstellung, die Oboli gewählt hätte. Bis dahin öffnet sich die App, wie auch immer du hinkommst, und solange du sie weiter benutzt, bleibt die Blockade weg. Danach kehrt sie von selbst zurück.</p>
+                        <p>Soll sie zurück sein, sobald du gehst, ist genau dafür die optionale Automation da. Auf „Geschlossen“ gestellt, sperrt sie die App, wenn du sie verlässt. Kommst du innerhalb von 2 Minuten zurück, zeigt der Bildschirm „Weiter“ — ein Tipp, kein Wurf — und danach ist es wieder ein Wurf.</p>
+                        <p>So oder so entscheidet Oboli über den Weg hinein, nie darüber, wie lange du bleibst.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="probleme">
+            <h2>Wenn etwas nicht funktioniert</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Ich öffne eine geschützte App und bin direkt drin.</summary>
+                    <div>
+                        <!--
+                            Die Reihenfolge ist Absicht: Die häufigste Ursache
+                            ist überhaupt kein Fehler, und wer das zuerst
+                            erfährt, hört auf zu suchen. Alles hier in
+                            Anführungszeichen ist eine Beschriftung in Apples
+                            Kurzbefehle, außer „Beim Schließen sperren", das die Aktion
+                            dieser App selbst ist. Beide sind die deutschen
+                            Beschriftungen aus der Anleitung in der App und
+                            keine Übersetzungen der englischen Seite — genau
+                            das ist der Punkt, denn Kurzbefehle zeigt auf
+                            Deutsch andere Worte.
+                        -->
+                        <p>Wenn du für diese App in den letzten 15 Minuten einen Wurf gewonnen oder sie seitdem benutzt hast, ist das so vorgesehen — die Blockade kann noch nicht zurück sein. Die optionale Automation schließt diese Lücke.</p>
+                        <p>Hast du die Automation und bist trotzdem direkt drin, prüfe in Kurzbefehle unter „Alle Kurzbefehle“, ob die App überhaupt eine hat, ob ihr Auslöser auf „Geschlossen“ steht und ob die Aktion „Beim Schließen sperren“ darin dieselbe App nennt. Eine Automation deckt genau eine App ab.</p>
+                        <p>Ebenfalls einen Blick wert: ob die App unter „Apps auswählen“ noch angehakt ist und ob Oboli noch Zugriff auf die Bildschirmzeit hat — wenn nicht, sagt es das oben in der Übersicht.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Ich habe eine App gelöscht, die Oboli geschützt hat.</summary>
+                    <div>
+                        <!--
+                            Am Gerät gefunden, nicht hergeleitet: Eine gesperrte
+                            App zu löschen machte überhaupt keine Probleme, aber
+                            sie wurde danach weiter in Oboli und in der
+                            Auswahl geführt. Die Ursache ist dasselbe
+                            undurchsichtige Token, für das es den
+                            Benennungs-Bildschirm gibt — es ist ein Eintrag der
+                            Bildschirmzeit und überlebt deshalb die App, auf die
+                            er zeigt.
+                        -->
+                        <p>Es geht nichts kaputt, und jede Sperre, unter der sie stand, spielt in dem Moment keine Rolle mehr, in dem die App weg ist. Sie kann aber weiterhin in Oboli und in der App-Auswahl auftauchen, denn was iOS an Oboli übergibt, ist ein versiegelter Platzhalter und nicht die App selbst — und der Platzhalter überlebt die App, für die er stand.</p>
+                        <p>Wähle sie unter „Apps auswählen“ ab, um sie loszuwerden. War sie beim Löschen gesperrt, ist das Abwählen trotzdem ein Abbruch einer Sperre — warte also lieber ab, bis die Sperre abgelaufen ist, wenn du den einen Joker deiner Serie nicht für eine App ausgeben willst, die du gar nicht mehr hast.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Oboli sagt, sein Zugriff auf die Bildschirmzeit sei ausgeschaltet.</summary>
+                    <div>
+                        <p>Das passiert, wenn die Erlaubnis in den iOS-Einstellungen entzogen wird oder wenn die Bildschirmzeit selbst ausgeschaltet wird. Oboli kann nichts schützen, bis du es wieder erlaubst, und sagt das oben in der Übersicht, mit einem Knopf, der darum bittet.</p>
+                        <p>In der Zwischenzeit geht nichts verloren: Deine Apps, ihre Namen, deine Münzen, deine Statistiken und deine Serie sind alle noch da. Die Serie ist pausiert und nicht beendet — erlaube den Zugriff innerhalb von 48 Stunden wieder, und sie läuft weiter, wo sie war.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Ich habe Premium bezahlt, und die App sagt, ich hätte es nicht.</summary>
+                    <div>
+                        <p>Tippe unten in der Übersicht auf „Käufe wiederherstellen“ — das ist bewusst erreichbar, ohne noch einmal durch das Angebot zu gehen. Prüfe, ob das iPhone mit demselben Apple-Account angemeldet ist, mit dem du gekauft hast.</p>
+                        <p>Apple verwahrt den Kauf, nicht wir. Es gibt hier kein Konto, in dem wir dich nachschlagen könnten — auch deshalb braucht ein neues iPhone eine Wiederherstellung und keine Anmeldung.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="ueber">
+            <h2>Datenschutz, Preis und Geräte</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Erhebt Oboli Daten?</summary>
+                    <div>
+                        <p>Nein. Oboli sendet keine Daten an uns oder an sonst jemanden. Es gibt kein Konto, keinen Server, keine Analyse und kein SDK von Dritten. Der einzige Teil der App, der überhaupt das Netzwerk benutzt, ist Apples In-App-Kaufsystem, und das spricht mit Apple und nicht mit uns.</p>
+                        <p>Alles, was die App aufzeichnet, bleibt auf deinem Gerät und wird gelöscht, wenn du die App löschst. Die <a href="/de/datenschutz.html">Datenschutzerklärung</a> führt das vollständig aus.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Ist Oboli ein Abo?</summary>
+                    <div>
+                        <p>Nein. Die kostenlose Version schützt eine App. Premium schützt so viele Apps, wie du willst, und bringt die zwei seltensten Münzen mit, Diamond und Cosmic. Es wird einmal bezahlt, und es verlängert sich nichts.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Was passiert, wenn ich Oboli lösche?</summary>
+                    <div>
+                        <!--
+                            Der Rat, vorher abzuwählen, ist kein als Tipp
+                            verkleidetes Herumdrucksen. Apple dokumentiert, wie
+                            ein ManagedSettings-Speicher von der App geleert
+                            wird, und sagt nichts darüber, was das Löschen der
+                            App mit einem macht — Abwählen ist also der Schritt,
+                            der dokumentiert die Apps freigibt, und er kostet
+                            einen Fingertipp.
+                        -->
+                        <p>Alles, was es aufbewahrt hat, geht mit: die Namen deiner Apps, jede laufende Sperre, deine Münzen, deine Statistiken und deine Serie. Es gibt kein Konto und keine Kopie auf unserer Seite, nichts davon kann dir also zurückgegeben werden.</p>
+                        <p>Wähle deine Apps vorher unter „Apps auswählen“ ab. Das gibt sie auf der Stelle frei, kostet einen Fingertipp und lässt keine Frage offen.</p>
+                        <p>Dein Kauf ist das Einzige, was überlebt, denn den verwahrt Apple: Installiere Oboli erneut, und „Käufe wiederherstellen“ holt Premium zurück.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Auf welchen iPhones läuft Oboli?</summary>
+                    <div>
+                        <p>Oboli braucht ein iPhone mit iOS 26.5 oder neuer. Es ist eine iPhone-App: Für iPad, Mac und Apple Vision Pro ist sie nicht gebaut.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Kommst du nicht weiter?</h2>
+        <!--
+            App Store Connect leitet Support-Anfragen auf diese Seite, also
+            landen sie bei dieser Adresse. Sie muss tatsächlich gelesen werden.
+        -->
+        <p>
+            Schreib an <a href="mailto:support@getoboli.app">support@getoboli.app</a> und beschreibe,
+            was du gesehen hast. Es gibt kein Konto zum Nachschlagen — nenn also
+            bitte dein iPhone-Modell, deine iOS-Version und welche der Schritte
+            oben du schon versucht hast.
+        </p>
+    </section>
+</article>
+</div>
+</main>
+
+<div class="wrap">
+    <footer class="site-footer">
+        <nav aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/de/datenschutz.html">Datenschutz</a>
+            <a href="/de/impressum.html">Impressum</a>
+            <a href="/help.html" hreflang="en" lang="en">English</a>
+        </nav>
+        <p>Oboli ist eine iPhone-App. Sie erhebt keine Daten.</p>
+    </footer>
+</div>
+
+</body>
+</html>

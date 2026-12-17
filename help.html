@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Oboli</title>
+<meta name="description" content="How Oboli works: what happens when you win, what happens when you lose, why an app sometimes says Open, what to check when an app opens without a toss, and what iOS will not let the app do.">
+
+<link rel="canonical" href="https://getoboli.app/help.html">
+<link rel="alternate" hreflang="en" href="https://getoboli.app/help.html">
+<link rel="alternate" hreflang="de" href="https://getoboli.app/de/hilfe.html">
+<link rel="alternate" hreflang="x-default" href="https://getoboli.app/help.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Help — Oboli">
+<meta property="og:description" content="How Oboli works, answered question by question.">
+<meta property="og:url" content="https://getoboli.app/help.html">
+<meta property="og:image" content="https://getoboli.app/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oboli – Leave it to chance.">
+<meta property="og:site_name" content="Oboli">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<script src="/assets/reveal.js?v=14" defer></script>
+<script src="/assets/search.js?v=5" defer></script>
+
+<!--
+    FAQPage markup. Every answer below is the same text as the visible page —
+    if you edit one, edit the other. Markup that disagrees with the page is
+    worth less than no markup, because it can be penalised.
+
+    The one allowed divergence is the data-collection answer, where the page
+    adds a closing sentence linking to the privacy policy. The page may say
+    more than the markup; the markup may never say more than the page.
+-->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What does Oboli actually do?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You choose which apps you'd rather not open without thinking. Tapping one of them shows an Oboli screen instead of the app, and its “Flip a coin” button takes you to the toss. You call heads or tails, then the coin is thrown. It's a real even chance every time. Get it right and you're in. Get it wrong and that app stays shut for as long as you set."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I set Oboli up?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli walks you through it the first time you open it. You pick the apps you'd rather not open without thinking — iOS asks for Screen Time permission the first time you do — then choose how long a lost toss should shut them, and give each app a name. The last step is an optional Shortcuts automation for stricter protection, and you can skip it. It is offered again on the dashboard afterwards, and so is the whole walkthrough: “Run setup again” sits at the bottom of the screen."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do I need a Shortcuts automation?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Without one Oboli does everything: tap a guarded app, tap “Flip a coin” on the screen in front of it, and the toss comes up. The automation makes it stricter. Set one up per app to run when the app is “Closed”, and leaving the app locks it again straight away — instead of it staying open for up to 15 minutes after a win. Come back within 2 minutes and the screen offers “Continue” rather than a toss, so a quick look at a message costs nothing. The dashboard has a guide for it."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens when I win?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app opens — and for the next 2 minutes you can go back to it with no toss needed. That's the countdown you'll see beside an app in Oboli, where its Flip button usually is. With the optional automation, leaving the app locks it again at once. Come back within 2 minutes and the Oboli screen offers “Continue” instead — one tap, no toss. Oboli decides whether you get in. It never decides how long you stay — that part is yours."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does Oboli put me into some apps after a win, but not others?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli can reopen the apps it knows by name — the ones it offers you as ready-made chips when you name your apps, like Instagram, WhatsApp or YouTube. Win a toss for one of those and it drops you straight into the app. For anything else you gave a name of your own, the last step is yours. Oboli says the app “is unlocked — go right in”, and you switch to it yourself, from the Home Screen or with a swipe along the bottom edge. iOS gives no general way to open another app, so Oboli can only reopen the ones it was built already knowing. Nothing else about them differs: the toss, the lock, the statistics and the streak are the same either way. It is worth picking your app from the list rather than typing its name if it is there at all."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can a lock come back while I am still using the app?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Staying in the app is a separate matter, and it isn't on that short clock at all: a lock never comes back while you're still using an app. Keep using it and Oboli keeps pushing the lock further off — and iOS won't let one come back inside 15 minutes regardless, which is Apple's rule rather than Oboli's."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens when I lose?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The app closes and stays closed for the time you picked. Tapping it now doesn't open it: you get an Oboli screen saying “Bad luck”, showing the side the coin landed on and the time you can try again. There's no way through that screen — no second toss, nothing to pay, no button that undoes it. A lock you can talk your way out of isn't a lock."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is there any way out of a lock?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is one way out, and it costs something. Untick the app under “Select Apps” and it loses its protection, so the lock goes with it. Oboli counts that as walking out of a lock: it uses up the one slip your streak forgives, and if you've already used that, the streak ends. Several at once is still one slip. Unticking three locked apps is one decision, confirmed once, so it spends the forgiveness once rather than three times — your statistics will still say three locks were broken early, because they were. Oboli itself is never locked, so you can always go back to it and watch the countdown."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I change how long a lock lasts, or which apps are guarded?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Both, whenever you like, from the dashboard. “Lock Duration” runs from 5 minutes to 4 hours and starts out at 15 minutes. It applies to the next lock rather than to any running one, so lengthening it never catches you out and shortening it is no way out of a lock you are already sitting through. “Select Apps” is where apps come and go. Take one out while it is locked and that is the exit described above, with the same cost to your streak."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I unlock the other coins?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There are six: Basic, Bronze, Silver, Gold, Diamond and Cosmic. Basic is yours from the start and Bronze arrives with your first toss, won or lost. The four above them are earned by the time your apps spend locked — Silver at 2 hours, Gold at 12, Diamond at 30 and Cosmic at 60. A single lock counts for at most an hour towards that total, however long it actually ran, so the ladder is walked in days of staying out rather than in one long weekend. Diamond and Cosmic are the two premium coins."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the streak, and why did mine end?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A day counts when at least one app is protected and you don't walk out of a lock. Deliberately not the days you used the app: an app whose point is that you open things less shouldn't ask you to come back daily. One walked-out lock is forgiven every 30 days — a second one inside that window ends the run. Unprotecting an app that has no lock running is not a slip at all. That is a change of mind, not a lock you didn't sit out. Turning Screen Time off, or protecting no apps at all, pauses the run instead of ending it. Protect an app again within 48 hours and it carries on where it was, so changing which app you guard costs you nothing."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is there a widget?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Three, in fact: a small and a medium one for the Home Screen, and a rectangular one for the Lock Screen. They list your apps with their locks counting down, so you can see where you stand without opening Oboli. The medium one puts a Flip button beside each app that is ready for a toss."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why doesn't Oboli know the names of the apps I picked?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iOS never tells Oboli which app you chose. It hands over a sealed placeholder instead — Oboli can draw the app's icon, but it cannot read its name. That's the whole reason you name your apps yourself."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does locking an app again on leaving need an automation?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iOS doesn't tell Oboli when you leave an app. Shortcuts can notice it — its “App” trigger fires when an app is “Closed” — so that is the one job the optional automation does. Without it, a won app stays open until iOS lets Oboli close it again, at the earliest 15 minutes later."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why do I have to create the Shortcuts automation by hand?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli can't create the Shortcuts automation for you. iOS keeps that out of reach of apps, so it's one setup per app, by hand — which is why the dashboard walks you through it instead of offering a button that does it."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "I went back into an app after a win and got in without a toss.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Without the automation, that is expected. Winning lifts the block, and iOS will not let Oboli put one back up sooner than 15 minutes — that is the minimum the system allows, not a setting Oboli chose. Until then the app opens however you get to it, and while you keep using it the block stays off. After that it returns by itself. If you'd rather it came back the moment you leave, that is exactly what the optional automation is for. Set to “Closed”, it locks the app as you leave it. Coming back within 2 minutes then shows “Continue” — one tap, no toss — and after that it is a toss again. Either way Oboli decides the way in, never how long you stay."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "I open a guarded app and get straight in.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you won a toss for that app within the last 15 minutes, or have been using it since, that is expected — the block cannot be back yet. The optional automation closes that gap. If you have the automation and still get straight in, check in Shortcuts under “All Shortcuts” that the app has one at all, that its trigger is set to “Closed”, and that the “Lock when closed” action inside it names the same app. One automation covers exactly one app. Worth checking too: that the app is still ticked under “Select Apps”, and that Oboli still has Screen Time access — if it doesn't, it says so at the top of the dashboard."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "I deleted an app that Oboli was guarding.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nothing breaks, and any lock it was under stops mattering the moment the app is gone. It can go on being listed in Oboli and in the app picker, though, because what iOS hands Oboli is a sealed placeholder rather than the app itself — and the placeholder outlives the app it stood for. Untick it under “Select Apps” to clear it out. If it was locked when you deleted it, unticking is still walking out of a lock, so wait for the lock to run out first if you'd rather not spend your streak's one slip on an app you no longer have."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Oboli says its Screen Time access has been turned off.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That happens when the permission is withdrawn in iOS Settings, or when Screen Time itself is switched off. Oboli cannot guard anything until it is allowed again, and it says so at the top of the dashboard with a button that asks for it. Nothing is lost in the meantime: your apps, their names, your coins, your statistics and your streak are all still there. The streak is paused rather than broken — allow the access again within 48 hours and the run carries on where it was."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "I paid for premium and the app says I haven't.",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tap “Restore purchases” at the bottom of the dashboard — it is deliberately reachable without going through the offer again. Check that the iPhone is signed in to the same Apple Account you bought with. Apple holds the purchase, not us. There is no account here to look you up in, which is also why a new iPhone needs a restore rather than a login."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Oboli collect any data?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Oboli sends no data to us or to anyone else. There is no account, no server, no analytics and no third-party SDK. The only part of the app that uses the network at all is Apple's In-App Purchase system, which talks to Apple and not to us. Everything the app records stays on your device and is deleted when you delete the app."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is Oboli a subscription?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The free version guards one app. Premium guards as many apps as you like and adds the two rarest coins, Diamond and Cosmic. It is paid once and nothing renews."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens if I delete Oboli?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Everything it kept goes with it: your apps' names, any running lock, your coins, your statistics and your streak. There is no account and no copy on our side, so none of it can be handed back. Untick your apps under “Select Apps” before you delete it. That releases them there and then, which is one tap and leaves nothing to wonder about. Your purchase is the one thing that does survive, because Apple holds it: install Oboli again and “Restore purchases” brings premium back."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Which iPhones does Oboli run on?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oboli needs an iPhone running iOS 26.5 or later. It is an iPhone app: it is not built for iPad, Mac or Apple Vision Pro."
+            }
+        }
+    ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+    <header class="site-header">
+        <a class="brand" href="/">
+            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true" style="color: var(--bronze)">
+                <circle cx="50" cy="50" r="48"/>
+                <path d="M50 26 L50 74"/>
+                <path d="M50 26 A24 24 0 0 1 55.81 73.29"/>
+                <path d="M44.19 26.71 A24 24 0 0 0 50 74"/>
+            </svg>
+            Oboli
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/help.html" aria-current="page">Help</a>
+            <a href="/privacy.html">Privacy</a>
+            <a class="lang-switch" href="/de/hilfe.html" hreflang="de" lang="de">Deutsch</a>
+        </nav>
+    </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+<article class="prose">
+    <section>
+        <span class="eyebrow">Help &amp; support</span>
+        <h1>How Oboli works</h1>
+        <p class="lede">
+            Search, or tap the question you came with — every answer stands on
+            its own.
+        </p>
+
+        <!--
+            Ships `hidden`; `search.js` is what reveals it. With JavaScript off
+            nobody is shown a field that cannot search, and the page is exactly
+            what it was. See the comment at the top of that file.
+        -->
+        <form class="search" id="help-search" role="search" hidden>
+            <label class="visually-hidden" for="help-search-field">Search the help page</label>
+            <input class="search-field" id="help-search-field" type="search"
+                   placeholder="Search: lock, streak, coin, purchase…"
+                   autocomplete="off" autocapitalize="none" spellcheck="false">
+            <p class="search-status" id="help-search-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!--
+            A jump list rather than a wall of twenty-four questions. The page is
+            the App Store support URL, which means most people arrive at it
+            with one specific thing having gone wrong — the six groups are
+            there to get them past the other twenty-three. It stays visible
+            while a search is running, and following one of its links clears
+            the search, so the link always lands somewhere.
+        -->
+        <nav class="toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ul>
+                <li><a href="#basics">The basics</a></li>
+                <li><a href="#outcomes">Winning and losing</a></li>
+                <li><a href="#progress">Coins, streaks and widgets</a></li>
+                <li><a href="#limits">What iOS won't let Oboli do</a></li>
+                <li><a href="#trouble">When something isn't working</a></li>
+                <li><a href="#about">Privacy, price and devices</a></li>
+            </ul>
+        </nav>
+
+        <div class="faq-group" id="basics">
+            <h2>The basics</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>What does Oboli actually do?</summary>
+                    <div>
+                        <p>You choose which apps you'd rather not open without thinking. Tapping one of them shows an Oboli screen instead of the app, and its “Flip a coin” button takes you to the toss.</p>
+                        <p>You call heads or tails, then the coin is thrown. It's a real even chance every time. Get it right and you're in. Get it wrong and that app stays shut for as long as you set.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>How do I set Oboli up?</summary>
+                    <div>
+                        <p>Oboli walks you through it the first time you open it. You pick the apps you'd rather not open without thinking — iOS asks for Screen Time permission the first time you do — then choose how long a lost toss should shut them, and give each app a name.</p>
+                        <p>The last step is an optional Shortcuts automation for stricter protection, and you can skip it. It is offered again on the dashboard afterwards, and so is the whole walkthrough: “Run setup again” sits at the bottom of the screen.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Do I need a Shortcuts automation?</summary>
+                    <div>
+                        <p>No. Without one Oboli does everything: tap a guarded app, tap “Flip a coin” on the screen in front of it, and the toss comes up.</p>
+                        <p>The automation makes it stricter. Set one up per app to run when the app is “Closed”, and leaving the app locks it again straight away — instead of it staying open for up to 15 minutes after a win. Come back within 2 minutes and the screen offers “Continue” rather than a toss, so a quick look at a message costs nothing. The dashboard has a guide for it.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="outcomes">
+            <h2>Winning and losing</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>What happens when I win?</summary>
+                    <div>
+                        <p>The app opens — and for the next 2 minutes you can go back to it with no toss needed. That's the countdown you'll see beside an app in Oboli, where its Flip button usually is.</p>
+                        <p>With the optional automation, leaving the app locks it again at once. Come back within 2 minutes and the Oboli screen offers “Continue” instead — one tap, no toss.</p>
+                        <p>Oboli decides whether you get in. It never decides how long you stay — that part is yours.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Why does Oboli put me into some apps after a win, but not others?</summary>
+                    <div>
+                        <!--
+                            Audited against `AppReturnLinks` on 2026-11-26, and
+                            his framing needed one correction: the split is not
+                            "picked from the list" versus "typed under Other…",
+                            it is whether the *name* is one of the eighteen
+                            Oboli knows. `url(forAppNamed:)` matches the
+                            stored name case- and space-insensitively, so
+                            someone who types "instagram" by hand is handed back
+                            too. The chip is the reliable route, not the
+                            deciding one.
+
+                            The list itself is deliberately not published here —
+                            it is eighteen entries in code and would go stale the
+                            first time one is added. Examples only.
+
+                            The sentence quoted is the app's own, from
+                            `RootView.notice`.
+                        -->
+                        <p>Oboli can reopen the apps it knows by name — the ones it offers you as ready-made chips when you name your apps, like Instagram, WhatsApp or YouTube. Win a toss for one of those and it drops you straight into the app.</p>
+                        <p>For anything else you gave a name of your own, the last step is yours. Oboli says the app “is unlocked — go right in”, and you switch to it yourself, from the Home Screen or with a swipe along the bottom edge. iOS gives no general way to open another app, so Oboli can only reopen the ones it was built already knowing.</p>
+                        <p>Nothing else about them differs: the toss, the lock, the statistics and the streak are the same either way. It is worth picking your app from the list rather than typing its name if it is there at all.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Can a lock come back while I am still using the app?</summary>
+                    <div>
+                        <p>No. Staying in the app is a separate matter, and it isn't on that short clock at all: a lock never comes back while you're still using an app. Keep using it and Oboli keeps pushing the lock further off — and iOS won't let one come back inside 15 minutes regardless, which is Apple's rule rather than Oboli's.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What happens when I lose?</summary>
+                    <div>
+                        <p>The app closes and stays closed for the time you picked. Tapping it now doesn't open it: you get an Oboli screen saying “Bad luck”, showing the side the coin landed on and the time you can try again.</p>
+                        <p>There's no way through that screen — no second toss, nothing to pay, no button that undoes it. A lock you can talk your way out of isn't a lock.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Is there any way out of a lock?</summary>
+                    <div>
+                        <p>There is one way out, and it costs something. Untick the app under “Select Apps” and it loses its protection, so the lock goes with it. Oboli counts that as walking out of a lock: it uses up the one slip your streak forgives, and if you've already used that, the streak ends.</p>
+                        <!--
+                            This said the opposite until 2026-11-22, and it was
+                            true when written: a batch recorded one abandonment
+                            per app, and `Recap.streakRun` breaks a run on any
+                            day carrying more than one. Measuring that is what
+                            got the rule changed — the app now records one slip
+                            per *decision* (`LockDay.slips`), so the sentence
+                            had to be rewritten rather than merely softened.
+                        -->
+                        <p>Several at once is still one slip. Unticking three locked apps is one decision, confirmed once, so it spends the forgiveness once rather than three times — your statistics will still say three locks were broken early, because they were.</p>
+                        <p>Oboli itself is never locked, so you can always go back to it and watch the countdown.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Can I change how long a lock lasts, or which apps are guarded?</summary>
+                    <div>
+                        <p>Both, whenever you like, from the dashboard. “Lock Duration” runs from 5 minutes to 4 hours and starts out at 15 minutes. It applies to the next lock rather than to any running one, so lengthening it never catches you out and shortening it is no way out of a lock you are already sitting through.</p>
+                        <p>“Select Apps” is where apps come and go. Take one out while it is locked and that is the exit described above, with the same cost to your streak.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="progress">
+            <h2>Coins, streaks and widgets</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>How do I unlock the other coins?</summary>
+                    <div>
+                        <!--
+                            The four hour figures are `CoinCollection.all`'s
+                            thresholds, confirmed by the developer on
+                            2026-11-22. They are published here on that
+                            confirmation — so if they are ever recalibrated,
+                            this page and website/README.md's constants table
+                            have to move with them.
+                        -->
+                        <p>There are six: Basic, Bronze, Silver, Gold, Diamond and Cosmic. Basic is yours from the start and Bronze arrives with your first toss, won or lost. The four above them are earned by the time your apps spend locked — Silver at 2 hours, Gold at 12, Diamond at 30 and Cosmic at 60.</p>
+                        <p>A single lock counts for at most an hour towards that total, however long it actually ran, so the ladder is walked in days of staying out rather than in one long weekend. Diamond and Cosmic are the two premium coins.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What is the streak, and why did mine end?</summary>
+                    <div>
+                        <!--
+                            The first sentence is the app's own, word for word,
+                            and should stay that way: it is the line the streak
+                            band already explains itself with, so the German
+                            help page can lift its translation straight out of
+                            Localizable.xcstrings rather than inventing one.
+                        -->
+                        <p>A day counts when at least one app is protected and you don't walk out of a lock. Deliberately not the days you used the app: an app whose point is that you open things less shouldn't ask you to come back daily.</p>
+                        <p>One walked-out lock is forgiven every 30 days — a second one inside that window ends the run. Unprotecting an app that has no lock running is not a slip at all. That is a change of mind, not a lock you didn't sit out.</p>
+                        <p>Turning Screen Time off, or protecting no apps at all, pauses the run instead of ending it. Protect an app again within 48 hours and it carries on where it was, so changing which app you guard costs you nothing.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Is there a widget?</summary>
+                    <div>
+                        <p>Three, in fact: a small and a medium one for the Home Screen, and a rectangular one for the Lock Screen. They list your apps with their locks counting down, so you can see where you stand without opening Oboli. The medium one puts a Flip button beside each app that is ready for a toss.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="limits">
+            <h2>What iOS won't let Oboli do</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Why doesn't Oboli know the names of the apps I picked?</summary>
+                    <div>
+                        <p>iOS never tells Oboli which app you chose. It hands over a sealed placeholder instead — Oboli can draw the app's icon, but it cannot read its name. That's the whole reason you name your apps yourself.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Why does locking an app again on leaving need an automation?</summary>
+                    <div>
+                        <!--
+                            Until iOS 26.5 this question asked why the shield
+                            could not take you to the toss: its only button was
+                            a dismiss. Since then it opens Oboli
+                            (`ShieldActionResponse.openParentalControlsApp`), so
+                            that limit is gone. The one left is that iOS says
+                            nothing when an app is left.
+                        -->
+                        <p>iOS doesn't tell Oboli when you leave an app. Shortcuts can notice it — its “App” trigger fires when an app is “Closed” — so that is the one job the optional automation does. Without it, a won app stays open until iOS lets Oboli close it again, at the earliest 15 minutes later.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Why do I have to create the Shortcuts automation by hand?</summary>
+                    <div>
+                        <p>Oboli can't create the Shortcuts automation for you. iOS keeps that out of reach of apps, so it's one setup per app, by hand — which is why the dashboard walks you through it instead of offering a button that does it.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>I went back into an app after a win and got in without a toss.</summary>
+                    <div>
+                        <!--
+                            Rewritten for the iOS 27 design. The figures are
+                            `gracePeriodSeconds` (15 minutes, the framework's
+                            minimum monitoring interval) and
+                            `quickReturnSeconds` (2 minutes). The old answer
+                            explained a gap the optional "Lock when closed"
+                            automation now closes, for those who want it.
+                        -->
+                        <p>Without the automation, that is expected. Winning lifts the block, and iOS will not let Oboli put one back up sooner than 15 minutes — that is the minimum the system allows, not a setting Oboli chose. Until then the app opens however you get to it, and while you keep using it the block stays off. After that it returns by itself.</p>
+                        <p>If you'd rather it came back the moment you leave, that is exactly what the optional automation is for. Set to “Closed”, it locks the app as you leave it. Coming back within 2 minutes then shows “Continue” — one tap, no toss — and after that it is a toss again.</p>
+                        <p>Either way Oboli decides the way in, never how long you stay.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="trouble">
+            <h2>When something isn't working</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>I open a guarded app and get straight in.</summary>
+                    <div>
+                        <!--
+                            The order is deliberate: the commonest cause is not
+                            a fault at all, and someone who is told that first
+                            stops hunting. Everything quoted here is a label in
+                            Apple's Shortcuts app except "Lock when closed", which is
+                            this app's own action — the same rule the in-app
+                            guide follows, and the reason a translation has to
+                            quote the words Shortcuts really shows in that
+                            language.
+                        -->
+                        <p>If you won a toss for that app within the last 15 minutes, or have been using it since, that is expected — the block cannot be back yet. The optional automation closes that gap.</p>
+                        <p>If you have the automation and still get straight in, check in Shortcuts under “All Shortcuts” that the app has one at all, that its trigger is set to “Closed”, and that the “Lock when closed” action inside it names the same app. One automation covers exactly one app.</p>
+                        <p>Worth checking too: that the app is still ticked under “Select Apps”, and that Oboli still has Screen Time access — if it doesn't, it says so at the top of the dashboard.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>I deleted an app that Oboli was guarding.</summary>
+                    <div>
+                        <!--
+                            Found on the device, not reasoned: deleting a locked
+                            app caused no trouble at all, but it went on being
+                            listed in Oboli and in the picker afterwards. The
+                            cause is the same opaque token the naming screen
+                            exists for — it is a record held by Screen Time, so
+                            it outlives the app it points at.
+                        -->
+                        <p>Nothing breaks, and any lock it was under stops mattering the moment the app is gone. It can go on being listed in Oboli and in the app picker, though, because what iOS hands Oboli is a sealed placeholder rather than the app itself — and the placeholder outlives the app it stood for.</p>
+                        <p>Untick it under “Select Apps” to clear it out. If it was locked when you deleted it, unticking is still walking out of a lock, so wait for the lock to run out first if you'd rather not spend your streak's one slip on an app you no longer have.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Oboli says its Screen Time access has been turned off.</summary>
+                    <div>
+                        <p>That happens when the permission is withdrawn in iOS Settings, or when Screen Time itself is switched off. Oboli cannot guard anything until it is allowed again, and it says so at the top of the dashboard with a button that asks for it.</p>
+                        <p>Nothing is lost in the meantime: your apps, their names, your coins, your statistics and your streak are all still there. The streak is paused rather than broken — allow the access again within 48 hours and the run carries on where it was.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>I paid for premium and the app says I haven't.</summary>
+                    <div>
+                        <p>Tap “Restore purchases” at the bottom of the dashboard — it is deliberately reachable without going through the offer again. Check that the iPhone is signed in to the same Apple Account you bought with.</p>
+                        <p>Apple holds the purchase, not us. There is no account here to look you up in, which is also why a new iPhone needs a restore rather than a login.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <div class="faq-group" id="about">
+            <h2>Privacy, price and devices</h2>
+            <div class="faq">
+
+                <details>
+                    <summary>Does Oboli collect any data?</summary>
+                    <div>
+                        <p>No. Oboli sends no data to us or to anyone else. There is no account, no server, no analytics and no third-party SDK. The only part of the app that uses the network at all is Apple's In-App Purchase system, which talks to Apple and not to us.</p>
+                        <p>Everything the app records stays on your device and is deleted when you delete the app. The <a href="/privacy.html">privacy policy</a> sets this out in full.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Is Oboli a subscription?</summary>
+                    <div>
+                        <p>No. The free version guards one app. Premium guards as many apps as you like and adds the two rarest coins, Diamond and Cosmic. It is paid once and nothing renews.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>What happens if I delete Oboli?</summary>
+                    <div>
+                        <!--
+                            The advice to untick first is not a hedge dressed up
+                            as a tip. Apple documents how a ManagedSettings
+                            store is cleared by the app, and says nothing about
+                            what deleting the app does to one — so unticking is
+                            the step that is documented to release the apps, and
+                            it costs one tap.
+                        -->
+                        <p>Everything it kept goes with it: your apps' names, any running lock, your coins, your statistics and your streak. There is no account and no copy on our side, so none of it can be handed back.</p>
+                        <p>Untick your apps under “Select Apps” before you delete it. That releases them there and then, which is one tap and leaves nothing to wonder about.</p>
+                        <p>Your purchase is the one thing that does survive, because Apple holds it: install Oboli again and “Restore purchases” brings premium back.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Which iPhones does Oboli run on?</summary>
+                    <div>
+                        <p>Oboli needs an iPhone running iOS 26.5 or later. It is an iPhone app: it is not built for iPad, Mac or Apple Vision Pro.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Still stuck?</h2>
+        <!--
+            App Store Connect points support requests at this page, so this is
+            the address they end up at. It has to be one that is actually read.
+        -->
+        <p>
+            Write to <a href="mailto:support@getoboli.app">support@getoboli.app</a> and describe what you
+            saw. There is no account to look up, so tell us which iPhone and
+            which iOS version you are on, and which of the steps above you have
+            already tried.
+        </p>
+    </section>
+</article>
+</div>
+</main>
+
+<div class="wrap">
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/legal-notice.html">Legal notice</a>
+            <a href="/de/hilfe.html" hreflang="de" lang="de">Deutsch</a>
+        </nav>
+        <p>Oboli is an iPhone app. It collects no data.</p>
+    </footer>
+</div>
+
+</body>
+</html>
